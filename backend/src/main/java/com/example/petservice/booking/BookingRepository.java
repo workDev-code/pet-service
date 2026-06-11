@@ -20,7 +20,23 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
   boolean existsByAssignedStaffIdAndStatusIn(Long staffId, Collection<BookingStatus> statuses);
 
-  boolean existsByPetIdAndScheduledAtAndStatusNot(Long petId, OffsetDateTime scheduledAt, BookingStatus status);
+  boolean existsByPetIdAndScheduledAtAndStatusNotAndDeletedAtIsNull(
+      Long petId,
+      OffsetDateTime scheduledAt,
+      BookingStatus status
+  );
+
+  long countByPetIdAndScheduledAtAndStatusNotAndDeletedAtIsNull(
+      Long petId,
+      OffsetDateTime scheduledAt,
+      BookingStatus status
+  );
+
+  long countByServiceIdAndScheduledAtAndStatusNotAndDeletedAtIsNull(
+      Long serviceId,
+      OffsetDateTime scheduledAt,
+      BookingStatus status
+  );
 
   boolean existsByServiceIdAndScheduledAtAndStatusNot(Long serviceId, OffsetDateTime scheduledAt, BookingStatus status);
 

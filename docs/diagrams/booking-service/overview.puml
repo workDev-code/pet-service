@@ -1,0 +1,23 @@
+@startuml
+title Customer Grooming Appointment Flow
+
+start
+:Customer logs in;
+:Customer selects pet;
+:Customer selects grooming service;
+:Customer chooses appointment time;
+:Customer submits booking request;
+:Validate customer, pet, and service;
+:Check duplicate appointment slot;
+:Save appointment as PENDING;
+:Return BookingResponse;
+
+if (shop reviews appointment?) then (yes)
+  :Admin may assign staff;
+  :Staff/admin update appointment status;
+else (later)
+  :Appointment remains PENDING;
+endif
+
+stop
+@enduml

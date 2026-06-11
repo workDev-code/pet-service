@@ -1,0 +1,4930 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "a3e9bbeba4127f7668c7fe23113ed5642c3580d6",
+  "generatedAt": "2026-05-24T07:32:50.981Z",
+  "files": {
+    "com/example/petservice/PetServiceApplication.java": {
+      "filePath": "com/example/petservice/PetServiceApplication.java",
+      "contentHash": "9b17ef2d438241229eea786a2ff65eb35527aa8f57fd9b9b48677f8f63e4c1ec",
+      "functions": [
+        {
+          "name": "main",
+          "params": [
+            "args"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "PetServiceApplication",
+          "methods": [
+            "main"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.springframework.boot.SpringApplication",
+          "specifiers": [
+            "SpringApplication"
+          ]
+        },
+        {
+          "source": "org.springframework.boot.autoconfigure.SpringBootApplication",
+          "specifiers": [
+            "SpringBootApplication"
+          ]
+        }
+      ],
+      "exports": [
+        "main",
+        "PetServiceApplication"
+      ],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/auth/AuthController.java": {
+      "filePath": "com/example/petservice/auth/AuthController.java",
+      "contentHash": "7747f0339e9ad79c1dbca532a6bbf8f0526c6f9700dc6dd45984f7a3fd35e2ee",
+      "functions": [
+        {
+          "name": "AuthController",
+          "params": [
+            "authService"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "register",
+          "params": [
+            "request"
+          ],
+          "returnType": "AuthResponse",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "login",
+          "params": [
+            "request"
+          ],
+          "returnType": "AuthResponse",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "me",
+          "params": [
+            "userDetails"
+          ],
+          "returnType": "UserResponse",
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuthController",
+          "methods": [
+            "AuthController",
+            "register",
+            "login",
+            "me"
+          ],
+          "properties": [
+            "authService"
+          ],
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.auth.AuthDtos.AuthResponse",
+          "specifiers": [
+            "AuthResponse"
+          ]
+        },
+        {
+          "source": "com.example.petservice.auth.AuthDtos.LoginRequest",
+          "specifiers": [
+            "LoginRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.auth.AuthDtos.RegisterRequest",
+          "specifiers": [
+            "RegisterRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.auth.AuthDtos.UserResponse",
+          "specifiers": [
+            "UserResponse"
+          ]
+        },
+        {
+          "source": "jakarta.validation.Valid",
+          "specifiers": [
+            "Valid"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.annotation.AuthenticationPrincipal",
+          "specifiers": [
+            "AuthenticationPrincipal"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.GetMapping",
+          "specifiers": [
+            "GetMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.PostMapping",
+          "specifiers": [
+            "PostMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RequestBody",
+          "specifiers": [
+            "RequestBody"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RequestMapping",
+          "specifiers": [
+            "RequestMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RestController",
+          "specifiers": [
+            "RestController"
+          ]
+        }
+      ],
+      "exports": [
+        "AuthController",
+        "AuthController"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/auth/AuthDtos.java": {
+      "filePath": "com/example/petservice/auth/AuthDtos.java",
+      "contentHash": "1ee3eb6e1faa0bf1d67422c265bd7326153ea79ad3fcbb4866a700961d28f18d",
+      "functions": [
+        {
+          "name": "AuthDtos",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuthDtos",
+          "methods": [
+            "AuthDtos"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.user.Role",
+          "specifiers": [
+            "Role"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints.Email",
+          "specifiers": [
+            "Email"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints.NotBlank",
+          "specifiers": [
+            "NotBlank"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints.NotNull",
+          "specifiers": [
+            "NotNull"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints.Size",
+          "specifiers": [
+            "Size"
+          ]
+        },
+        {
+          "source": "java.time.OffsetDateTime",
+          "specifiers": [
+            "OffsetDateTime"
+          ]
+        }
+      ],
+      "exports": [
+        "AuthDtos"
+      ],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/auth/AuthService.java": {
+      "filePath": "com/example/petservice/auth/AuthService.java",
+      "contentHash": "ec8b9f7fab5afd141abd778dac5c44ca61d6cf80909328ba831b4116aa257fec",
+      "functions": [
+        {
+          "name": "AuthService",
+          "params": [
+            "users",
+            "passwordEncoder",
+            "jwtService"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "register",
+          "params": [
+            "request"
+          ],
+          "returnType": "AuthResponse",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "login",
+          "params": [
+            "request"
+          ],
+          "returnType": "AuthResponse",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "me",
+          "params": [
+            "currentUser"
+          ],
+          "returnType": "UserResponse",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "toResponse",
+          "params": [
+            "user"
+          ],
+          "returnType": "UserResponse",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuthService",
+          "methods": [
+            "AuthService",
+            "register",
+            "login",
+            "me",
+            "toResponse"
+          ],
+          "properties": [
+            "users",
+            "passwordEncoder",
+            "jwtService"
+          ],
+          "exported": true,
+          "lineCount": 51
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.auth.AuthDtos.AuthResponse",
+          "specifiers": [
+            "AuthResponse"
+          ]
+        },
+        {
+          "source": "com.example.petservice.auth.AuthDtos.LoginRequest",
+          "specifiers": [
+            "LoginRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.auth.AuthDtos.RegisterRequest",
+          "specifiers": [
+            "RegisterRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.auth.AuthDtos.UserResponse",
+          "specifiers": [
+            "UserResponse"
+          ]
+        },
+        {
+          "source": "com.example.petservice.common.BadRequestException",
+          "specifiers": [
+            "BadRequestException"
+          ]
+        },
+        {
+          "source": "com.example.petservice.common.NotFoundException",
+          "specifiers": [
+            "NotFoundException"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.Role",
+          "specifiers": [
+            "Role"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.User",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.UserRepository",
+          "specifiers": [
+            "UserRepository"
+          ]
+        },
+        {
+          "source": "org.springframework.security.authentication.BadCredentialsException",
+          "specifiers": [
+            "BadCredentialsException"
+          ]
+        },
+        {
+          "source": "org.springframework.security.crypto.password.PasswordEncoder",
+          "specifiers": [
+            "PasswordEncoder"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Service",
+          "specifiers": [
+            "Service"
+          ]
+        },
+        {
+          "source": "org.springframework.transaction.annotation.Transactional",
+          "specifiers": [
+            "Transactional"
+          ]
+        }
+      ],
+      "exports": [
+        "AuthService",
+        "register",
+        "login",
+        "me",
+        "toResponse",
+        "AuthService"
+      ],
+      "totalLines": 68,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/auth/AuthUserDetails.java": {
+      "filePath": "com/example/petservice/auth/AuthUserDetails.java",
+      "contentHash": "259a3ddff60ac86579d13c56cc9c5840d69f71c21c906a4ad998ce500192ea8b",
+      "functions": [
+        {
+          "name": "AuthUserDetails",
+          "params": [
+            "user"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "user",
+          "params": [],
+          "returnType": "User",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "currentUser",
+          "params": [],
+          "returnType": "CurrentUser",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getAuthorities",
+          "params": [],
+          "returnType": "Collection<? extends GrantedAuthority>",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "getPassword",
+          "params": [],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "getUsername",
+          "params": [],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "isEnabled",
+          "params": [],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuthUserDetails",
+          "methods": [
+            "AuthUserDetails",
+            "user",
+            "currentUser",
+            "getAuthorities",
+            "getPassword",
+            "getUsername",
+            "isEnabled"
+          ],
+          "properties": [
+            "user"
+          ],
+          "exported": true,
+          "lineCount": 35
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.user.User",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "java.util.Collection",
+          "specifiers": [
+            "Collection"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.GrantedAuthority",
+          "specifiers": [
+            "GrantedAuthority"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.authority.SimpleGrantedAuthority",
+          "specifiers": [
+            "SimpleGrantedAuthority"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.userdetails.UserDetails",
+          "specifiers": [
+            "UserDetails"
+          ]
+        }
+      ],
+      "exports": [
+        "AuthUserDetails",
+        "user",
+        "currentUser",
+        "getAuthorities",
+        "getPassword",
+        "getUsername",
+        "isEnabled",
+        "AuthUserDetails"
+      ],
+      "totalLines": 45,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/auth/AuthUserDetailsService.java": {
+      "filePath": "com/example/petservice/auth/AuthUserDetailsService.java",
+      "contentHash": "9cef023ff24a6054a06e98b06060c35fe10b8cab76e271f77d5a7d753324bc11",
+      "functions": [
+        {
+          "name": "AuthUserDetailsService",
+          "params": [
+            "users"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "loadUserByUsername",
+          "params": [
+            "username"
+          ],
+          "returnType": "UserDetails",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuthUserDetailsService",
+          "methods": [
+            "AuthUserDetailsService",
+            "loadUserByUsername"
+          ],
+          "properties": [
+            "users"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.user.UserRepository",
+          "specifiers": [
+            "UserRepository"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.userdetails.UserDetails",
+          "specifiers": [
+            "UserDetails"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.userdetails.UserDetailsService",
+          "specifiers": [
+            "UserDetailsService"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.userdetails.UsernameNotFoundException",
+          "specifiers": [
+            "UsernameNotFoundException"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Service",
+          "specifiers": [
+            "Service"
+          ]
+        }
+      ],
+      "exports": [
+        "AuthUserDetailsService",
+        "loadUserByUsername",
+        "AuthUserDetailsService"
+      ],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/auth/CurrentUser.java": {
+      "filePath": "com/example/petservice/auth/CurrentUser.java",
+      "contentHash": "4815cc3ef0cd6d4f241dcccdd8b730402416919a652beb885a92c4a433f2a8e5",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "com.example.petservice.user.Role",
+          "specifiers": [
+            "Role"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/auth/JwtAuthenticationFilter.java": {
+      "filePath": "com/example/petservice/auth/JwtAuthenticationFilter.java",
+      "contentHash": "1fb3870955cb8d8023f74ccb7bcbf3dc4e0c85003bd34cd0a5f80a4034c93008",
+      "functions": [
+        {
+          "name": "JwtAuthenticationFilter",
+          "params": [
+            "jwtService",
+            "userDetailsService"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "doFilterInternal",
+          "params": [
+            "request",
+            "response",
+            "filterChain"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 27
+        }
+      ],
+      "classes": [
+        {
+          "name": "JwtAuthenticationFilter",
+          "methods": [
+            "JwtAuthenticationFilter",
+            "doFilterInternal"
+          ],
+          "properties": [
+            "jwtService",
+            "userDetailsService"
+          ],
+          "exported": true,
+          "lineCount": 38
+        }
+      ],
+      "imports": [
+        {
+          "source": "io.jsonwebtoken.JwtException",
+          "specifiers": [
+            "JwtException"
+          ]
+        },
+        {
+          "source": "jakarta.servlet.FilterChain",
+          "specifiers": [
+            "FilterChain"
+          ]
+        },
+        {
+          "source": "jakarta.servlet.ServletException",
+          "specifiers": [
+            "ServletException"
+          ]
+        },
+        {
+          "source": "jakarta.servlet.http.HttpServletRequest",
+          "specifiers": [
+            "HttpServletRequest"
+          ]
+        },
+        {
+          "source": "jakarta.servlet.http.HttpServletResponse",
+          "specifiers": [
+            "HttpServletResponse"
+          ]
+        },
+        {
+          "source": "java.io.IOException",
+          "specifiers": [
+            "IOException"
+          ]
+        },
+        {
+          "source": "org.springframework.http.HttpHeaders",
+          "specifiers": [
+            "HttpHeaders"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.AuthenticationException",
+          "specifiers": [
+            "AuthenticationException"
+          ]
+        },
+        {
+          "source": "org.springframework.security.authentication.UsernamePasswordAuthenticationToken",
+          "specifiers": [
+            "UsernamePasswordAuthenticationToken"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.context.SecurityContextHolder",
+          "specifiers": [
+            "SecurityContextHolder"
+          ]
+        },
+        {
+          "source": "org.springframework.security.web.authentication.WebAuthenticationDetailsSource",
+          "specifiers": [
+            "WebAuthenticationDetailsSource"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Component",
+          "specifiers": [
+            "Component"
+          ]
+        },
+        {
+          "source": "org.springframework.web.filter.OncePerRequestFilter",
+          "specifiers": [
+            "OncePerRequestFilter"
+          ]
+        }
+      ],
+      "exports": [
+        "JwtAuthenticationFilter",
+        "JwtAuthenticationFilter"
+      ],
+      "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/auth/JwtService.java": {
+      "filePath": "com/example/petservice/auth/JwtService.java",
+      "contentHash": "869ddbe0cda78315021f7580a8b64c6ff45477feb855e3abdf2f90fd55367e0a",
+      "functions": [
+        {
+          "name": "JwtService",
+          "params": [
+            "secret",
+            "expirationMinutes"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "generateToken",
+          "params": [
+            "user"
+          ],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "parse",
+          "params": [
+            "token"
+          ],
+          "returnType": "Claims",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "JwtService",
+          "methods": [
+            "JwtService",
+            "generateToken",
+            "parse"
+          ],
+          "properties": [
+            "key",
+            "expirationMinutes"
+          ],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.user.User",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "io.jsonwebtoken.Claims",
+          "specifiers": [
+            "Claims"
+          ]
+        },
+        {
+          "source": "io.jsonwebtoken.Jwts",
+          "specifiers": [
+            "Jwts"
+          ]
+        },
+        {
+          "source": "io.jsonwebtoken.security.Keys",
+          "specifiers": [
+            "Keys"
+          ]
+        },
+        {
+          "source": "java.nio.charset.StandardCharsets",
+          "specifiers": [
+            "StandardCharsets"
+          ]
+        },
+        {
+          "source": "java.time.Instant",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "java.util.Date",
+          "specifiers": [
+            "Date"
+          ]
+        },
+        {
+          "source": "javax.crypto.SecretKey",
+          "specifiers": [
+            "SecretKey"
+          ]
+        },
+        {
+          "source": "org.springframework.beans.factory.annotation.Value",
+          "specifiers": [
+            "Value"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Service",
+          "specifiers": [
+            "Service"
+          ]
+        }
+      ],
+      "exports": [
+        "JwtService",
+        "generateToken",
+        "parse",
+        "JwtService"
+      ],
+      "totalLines": 43,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/booking/Booking.java": {
+      "filePath": "com/example/petservice/booking/Booking.java",
+      "contentHash": "0766d937982487a4e670a037f199dac0982faa9cb067aa687f254c466f74e6ab",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Booking",
+          "methods": [],
+          "properties": [
+            "id",
+            "customer",
+            "pet",
+            "service",
+            "assignedStaff",
+            "scheduledAt",
+            "address",
+            "notes",
+            "status",
+            "version"
+          ],
+          "exported": true,
+          "lineCount": 44
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.common.AuditableEntity",
+          "specifiers": [
+            "AuditableEntity"
+          ]
+        },
+        {
+          "source": "com.example.petservice.pet.Pet",
+          "specifiers": [
+            "Pet"
+          ]
+        },
+        {
+          "source": "com.example.petservice.servicecatalog.ServiceCatalog",
+          "specifiers": [
+            "ServiceCatalog"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.User",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Column",
+          "specifiers": [
+            "Column"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Entity",
+          "specifiers": [
+            "Entity"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.EnumType",
+          "specifiers": [
+            "EnumType"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Enumerated",
+          "specifiers": [
+            "Enumerated"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.FetchType",
+          "specifiers": [
+            "FetchType"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.GeneratedValue",
+          "specifiers": [
+            "GeneratedValue"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.GenerationType",
+          "specifiers": [
+            "GenerationType"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Id",
+          "specifiers": [
+            "Id"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.JoinColumn",
+          "specifiers": [
+            "JoinColumn"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.ManyToOne",
+          "specifiers": [
+            "ManyToOne"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Table",
+          "specifiers": [
+            "Table"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Version",
+          "specifiers": [
+            "Version"
+          ]
+        },
+        {
+          "source": "java.time.OffsetDateTime",
+          "specifiers": [
+            "OffsetDateTime"
+          ]
+        },
+        {
+          "source": "lombok.Getter",
+          "specifiers": [
+            "Getter"
+          ]
+        },
+        {
+          "source": "lombok.Setter",
+          "specifiers": [
+            "Setter"
+          ]
+        },
+        {
+          "source": "org.hibernate.annotations.SQLDelete",
+          "specifiers": [
+            "SQLDelete"
+          ]
+        },
+        {
+          "source": "org.hibernate.annotations.Where",
+          "specifiers": [
+            "Where"
+          ]
+        }
+      ],
+      "exports": [
+        "Booking"
+      ],
+      "totalLines": 69,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/booking/BookingController.java": {
+      "filePath": "com/example/petservice/booking/BookingController.java",
+      "contentHash": "edf653cffbdbdf75711b17cf7ea632d432fc16abdd0ed2123e77946a1c3e95f6",
+      "functions": [
+        {
+          "name": "BookingController",
+          "params": [
+            "bookingService"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "create",
+          "params": [
+            "user",
+            "request"
+          ],
+          "returnType": "BookingResponse",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "list",
+          "params": [
+            "user"
+          ],
+          "returnType": "List<BookingResponse>",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "get",
+          "params": [
+            "user",
+            "id"
+          ],
+          "returnType": "BookingResponse",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "assign",
+          "params": [
+            "user",
+            "id",
+            "request"
+          ],
+          "returnType": "BookingResponse",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "updateStatus",
+          "params": [
+            "user",
+            "id",
+            "request"
+          ],
+          "returnType": "BookingResponse",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "delete",
+          "params": [
+            "user",
+            "id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "BookingController",
+          "methods": [
+            "BookingController",
+            "create",
+            "list",
+            "get",
+            "assign",
+            "updateStatus",
+            "delete"
+          ],
+          "properties": [
+            "bookingService"
+          ],
+          "exported": true,
+          "lineCount": 48
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.auth.AuthUserDetails",
+          "specifiers": [
+            "AuthUserDetails"
+          ]
+        },
+        {
+          "source": "com.example.petservice.booking.BookingDtos.AssignBookingRequest",
+          "specifiers": [
+            "AssignBookingRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.booking.BookingDtos.BookingResponse",
+          "specifiers": [
+            "BookingResponse"
+          ]
+        },
+        {
+          "source": "com.example.petservice.booking.BookingDtos.CreateBookingRequest",
+          "specifiers": [
+            "CreateBookingRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.booking.BookingDtos.UpdateBookingStatusRequest",
+          "specifiers": [
+            "UpdateBookingStatusRequest"
+          ]
+        },
+        {
+          "source": "jakarta.validation.Valid",
+          "specifiers": [
+            "Valid"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.http.HttpStatus",
+          "specifiers": [
+            "HttpStatus"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.DeleteMapping",
+          "specifiers": [
+            "DeleteMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.annotation.AuthenticationPrincipal",
+          "specifiers": [
+            "AuthenticationPrincipal"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.GetMapping",
+          "specifiers": [
+            "GetMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.PatchMapping",
+          "specifiers": [
+            "PatchMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.PathVariable",
+          "specifiers": [
+            "PathVariable"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.PostMapping",
+          "specifiers": [
+            "PostMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RequestBody",
+          "specifiers": [
+            "RequestBody"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RequestMapping",
+          "specifiers": [
+            "RequestMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.ResponseStatus",
+          "specifiers": [
+            "ResponseStatus"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RestController",
+          "specifiers": [
+            "RestController"
+          ]
+        }
+      ],
+      "exports": [
+        "BookingController",
+        "BookingController"
+      ],
+      "totalLines": 70,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/booking/BookingDtos.java": {
+      "filePath": "com/example/petservice/booking/BookingDtos.java",
+      "contentHash": "52bad15aa62003861a9154e98581ff8d2b63e23112e9071dc2fb1d5fb11d5496",
+      "functions": [
+        {
+          "name": "BookingDtos",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "BookingDtos",
+          "methods": [
+            "BookingDtos"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 35
+        }
+      ],
+      "imports": [
+        {
+          "source": "jakarta.validation.constraints.NotBlank",
+          "specifiers": [
+            "NotBlank"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints.NotNull",
+          "specifiers": [
+            "NotNull"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints.Size",
+          "specifiers": [
+            "Size"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "java.time.OffsetDateTime",
+          "specifiers": [
+            "OffsetDateTime"
+          ]
+        }
+      ],
+      "exports": [
+        "BookingDtos"
+      ],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/booking/BookingMapper.java": {
+      "filePath": "com/example/petservice/booking/BookingMapper.java",
+      "contentHash": "9e61b49c0c01ffb4952f112e67e99b393b2643d613d0e24cfa1172506c2cfaf7",
+      "functions": [
+        {
+          "name": "toResponse",
+          "params": [
+            "booking"
+          ],
+          "returnType": "BookingResponse",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "toUser",
+          "params": [
+            "user"
+          ],
+          "returnType": "SimpleUser",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "toPet",
+          "params": [
+            "pet"
+          ],
+          "returnType": "SimplePet",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "toService",
+          "params": [
+            "service"
+          ],
+          "returnType": "SimpleService",
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "BookingMapper",
+          "methods": [
+            "toResponse",
+            "toUser",
+            "toPet",
+            "toService"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 30
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.booking.BookingDtos.BookingResponse",
+          "specifiers": [
+            "BookingResponse"
+          ]
+        },
+        {
+          "source": "com.example.petservice.booking.BookingDtos.SimplePet",
+          "specifiers": [
+            "SimplePet"
+          ]
+        },
+        {
+          "source": "com.example.petservice.booking.BookingDtos.SimpleService",
+          "specifiers": [
+            "SimpleService"
+          ]
+        },
+        {
+          "source": "com.example.petservice.booking.BookingDtos.SimpleUser",
+          "specifiers": [
+            "SimpleUser"
+          ]
+        },
+        {
+          "source": "com.example.petservice.pet.Pet",
+          "specifiers": [
+            "Pet"
+          ]
+        },
+        {
+          "source": "com.example.petservice.servicecatalog.ServiceCatalog",
+          "specifiers": [
+            "ServiceCatalog"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.User",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Component",
+          "specifiers": [
+            "Component"
+          ]
+        }
+      ],
+      "exports": [
+        "toResponse",
+        "BookingMapper"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/booking/BookingRepository.java": {
+      "filePath": "com/example/petservice/booking/BookingRepository.java",
+      "contentHash": "6d83d20e722c4909dc4ebc0f89b0bcc3646ff78c82ab0e685aebe7577888f053",
+      "functions": [],
+      "classes": [
+        {
+          "name": "BookingRepository",
+          "methods": [
+            "findByCustomerIdOrderByScheduledAtDesc",
+            "findByAssignedStaffIdOrderByScheduledAtDesc",
+            "findAllByOrderByScheduledAtDesc",
+            "existsByPetId",
+            "existsByCustomerId",
+            "existsByAssignedStaffId",
+            "existsByAssignedStaffIdAndStatusIn",
+            "existsByPetIdAndScheduledAtAndStatusNot",
+            "existsByServiceIdAndScheduledAtAndStatusNot",
+            "existsByAssignedStaffIdAndScheduledAtAndStatusNotAndIdNot"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "imports": [
+        {
+          "source": "java.util.Collection",
+          "specifiers": [
+            "Collection"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "java.time.OffsetDateTime",
+          "specifiers": [
+            "OffsetDateTime"
+          ]
+        },
+        {
+          "source": "org.springframework.data.jpa.repository.JpaRepository",
+          "specifiers": [
+            "JpaRepository"
+          ]
+        }
+      ],
+      "exports": [
+        "BookingRepository"
+      ],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/booking/BookingService.java": {
+      "filePath": "com/example/petservice/booking/BookingService.java",
+      "contentHash": "621b66051dfffa030d2d6d5e7fb632eadf69ad02e86d64ad6565f7d9d224d02c",
+      "functions": [
+        {
+          "name": "BookingService",
+          "params": [
+            "bookings",
+            "users",
+            "pets",
+            "services",
+            "mapper"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "create",
+          "params": [
+            "currentUser",
+            "request"
+          ],
+          "returnType": "BookingResponse",
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "list",
+          "params": [
+            "currentUser"
+          ],
+          "returnType": "List<BookingResponse>",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "get",
+          "params": [
+            "currentUser",
+            "id"
+          ],
+          "returnType": "BookingResponse",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "assign",
+          "params": [
+            "currentUser",
+            "id",
+            "request"
+          ],
+          "returnType": "BookingResponse",
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "updateStatus",
+          "params": [
+            "currentUser",
+            "id",
+            "request"
+          ],
+          "returnType": "BookingResponse",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "delete",
+          "params": [
+            "currentUser",
+            "id"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "requireVisible",
+          "params": [
+            "currentUser",
+            "booking"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "parseScheduledAt",
+          "params": [
+            "value"
+          ],
+          "returnType": "OffsetDateTime",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "requireFutureScheduledAt",
+          "params": [
+            "scheduledAt"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "requireAvailableCreateSlot",
+          "params": [
+            "petId",
+            "serviceId",
+            "scheduledAt"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "translateBookingConstraint",
+          "params": [
+            "ex"
+          ],
+          "returnType": "RuntimeException",
+          "exported": false,
+          "lineCount": 15
+        }
+      ],
+      "classes": [
+        {
+          "name": "BookingService",
+          "methods": [
+            "BookingService",
+            "create",
+            "list",
+            "get",
+            "assign",
+            "updateStatus",
+            "delete",
+            "requireVisible",
+            "parseScheduledAt",
+            "requireFutureScheduledAt",
+            "requireAvailableCreateSlot",
+            "translateBookingConstraint"
+          ],
+          "properties": [
+            "bookings",
+            "users",
+            "pets",
+            "services",
+            "mapper"
+          ],
+          "exported": true,
+          "lineCount": 192
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.auth.CurrentUser",
+          "specifiers": [
+            "CurrentUser"
+          ]
+        },
+        {
+          "source": "com.example.petservice.booking.BookingDtos.AssignBookingRequest",
+          "specifiers": [
+            "AssignBookingRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.booking.BookingDtos.BookingResponse",
+          "specifiers": [
+            "BookingResponse"
+          ]
+        },
+        {
+          "source": "com.example.petservice.booking.BookingDtos.CreateBookingRequest",
+          "specifiers": [
+            "CreateBookingRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.booking.BookingDtos.UpdateBookingStatusRequest",
+          "specifiers": [
+            "UpdateBookingStatusRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.common.BadRequestException",
+          "specifiers": [
+            "BadRequestException"
+          ]
+        },
+        {
+          "source": "com.example.petservice.common.ForbiddenException",
+          "specifiers": [
+            "ForbiddenException"
+          ]
+        },
+        {
+          "source": "com.example.petservice.common.NotFoundException",
+          "specifiers": [
+            "NotFoundException"
+          ]
+        },
+        {
+          "source": "com.example.petservice.pet.Pet",
+          "specifiers": [
+            "Pet"
+          ]
+        },
+        {
+          "source": "com.example.petservice.pet.PetNotFoundException",
+          "specifiers": [
+            "PetNotFoundException"
+          ]
+        },
+        {
+          "source": "com.example.petservice.pet.PetRepository",
+          "specifiers": [
+            "PetRepository"
+          ]
+        },
+        {
+          "source": "com.example.petservice.servicecatalog.ServiceCatalog",
+          "specifiers": [
+            "ServiceCatalog"
+          ]
+        },
+        {
+          "source": "com.example.petservice.servicecatalog.ServiceNotFoundException",
+          "specifiers": [
+            "ServiceNotFoundException"
+          ]
+        },
+        {
+          "source": "com.example.petservice.servicecatalog.ServiceCatalogRepository",
+          "specifiers": [
+            "ServiceCatalogRepository"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.Role",
+          "specifiers": [
+            "Role"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.User",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.UserRepository",
+          "specifiers": [
+            "UserRepository"
+          ]
+        },
+        {
+          "source": "java.time.LocalDateTime",
+          "specifiers": [
+            "LocalDateTime"
+          ]
+        },
+        {
+          "source": "java.time.OffsetDateTime",
+          "specifiers": [
+            "OffsetDateTime"
+          ]
+        },
+        {
+          "source": "java.time.ZoneId",
+          "specifiers": [
+            "ZoneId"
+          ]
+        },
+        {
+          "source": "java.time.format.DateTimeParseException",
+          "specifiers": [
+            "DateTimeParseException"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.dao.DataIntegrityViolationException",
+          "specifiers": [
+            "DataIntegrityViolationException"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Service",
+          "specifiers": [
+            "Service"
+          ]
+        },
+        {
+          "source": "org.springframework.transaction.annotation.Transactional",
+          "specifiers": [
+            "Transactional"
+          ]
+        }
+      ],
+      "exports": [
+        "BookingService",
+        "create",
+        "list",
+        "get",
+        "assign",
+        "updateStatus",
+        "delete",
+        "BookingService"
+      ],
+      "totalLines": 221,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/booking/BookingStatus.java": {
+      "filePath": "com/example/petservice/booking/BookingStatus.java",
+      "contentHash": "88067958aa79995033bc4a406e42fcfb928b16aac8e668f8a3fed8560929cefa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/booking/DuplicatePetBookingException.java": {
+      "filePath": "com/example/petservice/booking/DuplicatePetBookingException.java",
+      "contentHash": "123dbcee3d4510bf1f393ce0567ddcb4413dd491dc73bf9f7ae0ef958f070a37",
+      "functions": [
+        {
+          "name": "DuplicatePetBookingException",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "DuplicatePetBookingException",
+          "methods": [
+            "DuplicatePetBookingException"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.common.BusinessException",
+          "specifiers": [
+            "BusinessException"
+          ]
+        },
+        {
+          "source": "org.springframework.http.HttpStatus",
+          "specifiers": [
+            "HttpStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "DuplicatePetBookingException",
+        "DuplicatePetBookingException"
+      ],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/booking/DuplicateServiceSlotException.java": {
+      "filePath": "com/example/petservice/booking/DuplicateServiceSlotException.java",
+      "contentHash": "39ebfeca0863308387cd14dfaca18d17a0049aaaa5973cb345d9cd38bd36c732",
+      "functions": [
+        {
+          "name": "DuplicateServiceSlotException",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "DuplicateServiceSlotException",
+          "methods": [
+            "DuplicateServiceSlotException"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.common.BusinessException",
+          "specifiers": [
+            "BusinessException"
+          ]
+        },
+        {
+          "source": "org.springframework.http.HttpStatus",
+          "specifiers": [
+            "HttpStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "DuplicateServiceSlotException",
+        "DuplicateServiceSlotException"
+      ],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/booking/DuplicateStaffSlotException.java": {
+      "filePath": "com/example/petservice/booking/DuplicateStaffSlotException.java",
+      "contentHash": "99fcc2937c60367d1d35f15c65a6b56e5f944025068f8b6199495b2ed5005557",
+      "functions": [
+        {
+          "name": "DuplicateStaffSlotException",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "DuplicateStaffSlotException",
+          "methods": [
+            "DuplicateStaffSlotException"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.common.BusinessException",
+          "specifiers": [
+            "BusinessException"
+          ]
+        },
+        {
+          "source": "org.springframework.http.HttpStatus",
+          "specifiers": [
+            "HttpStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "DuplicateStaffSlotException",
+        "DuplicateStaffSlotException"
+      ],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/booking/InvalidScheduledAtException.java": {
+      "filePath": "com/example/petservice/booking/InvalidScheduledAtException.java",
+      "contentHash": "16ee504ed0f7dfcaedd273f3796e7fa23890321bc63cbefa905fd463cb3bcf0b",
+      "functions": [
+        {
+          "name": "InvalidScheduledAtException",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "InvalidScheduledAtException",
+          "methods": [
+            "InvalidScheduledAtException"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.common.BusinessException",
+          "specifiers": [
+            "BusinessException"
+          ]
+        },
+        {
+          "source": "org.springframework.http.HttpStatus",
+          "specifiers": [
+            "HttpStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "InvalidScheduledAtException",
+        "InvalidScheduledAtException"
+      ],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/common/ApiError.java": {
+      "filePath": "com/example/petservice/common/ApiError.java",
+      "contentHash": "7b088718b256c0a3e29f56ebb3d8612441df90e6ad4491a8ba57a1520a4e0725",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "java.time.OffsetDateTime",
+          "specifiers": [
+            "OffsetDateTime"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/common/AuditableEntity.java": {
+      "filePath": "com/example/petservice/common/AuditableEntity.java",
+      "contentHash": "65253b2b035e4aee649a3b44ce2c810a0f5c83e9529564a096053a5b21cd6bf6",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AuditableEntity",
+          "methods": [],
+          "properties": [
+            "createdAt",
+            "updatedAt",
+            "deletedAt"
+          ],
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "imports": [
+        {
+          "source": "jakarta.persistence.Column",
+          "specifiers": [
+            "Column"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.MappedSuperclass",
+          "specifiers": [
+            "MappedSuperclass"
+          ]
+        },
+        {
+          "source": "java.time.OffsetDateTime",
+          "specifiers": [
+            "OffsetDateTime"
+          ]
+        },
+        {
+          "source": "lombok.Getter",
+          "specifiers": [
+            "Getter"
+          ]
+        },
+        {
+          "source": "lombok.Setter",
+          "specifiers": [
+            "Setter"
+          ]
+        },
+        {
+          "source": "org.hibernate.annotations.CreationTimestamp",
+          "specifiers": [
+            "CreationTimestamp"
+          ]
+        },
+        {
+          "source": "org.hibernate.annotations.UpdateTimestamp",
+          "specifiers": [
+            "UpdateTimestamp"
+          ]
+        }
+      ],
+      "exports": [
+        "AuditableEntity"
+      ],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/common/BadRequestException.java": {
+      "filePath": "com/example/petservice/common/BadRequestException.java",
+      "contentHash": "50d973cf99b1b547d08d0cac32fdca78b08b296ea3d4a92130441c01b44f9953",
+      "functions": [
+        {
+          "name": "BadRequestException",
+          "params": [
+            "message"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "BadRequestException",
+          "methods": [
+            "BadRequestException"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "BadRequestException",
+        "BadRequestException"
+      ],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/common/BusinessException.java": {
+      "filePath": "com/example/petservice/common/BusinessException.java",
+      "contentHash": "ee8cdf4d5793f52ad9f29e9513cbd40cf46756e72b9ac48edaa0eabb98d42475",
+      "functions": [
+        {
+          "name": "BusinessException",
+          "params": [
+            "status",
+            "code",
+            "message"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "getStatus",
+          "params": [],
+          "returnType": "HttpStatus",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getCode",
+          "params": [],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "BusinessException",
+          "methods": [
+            "BusinessException",
+            "getStatus",
+            "getCode"
+          ],
+          "properties": [
+            "status",
+            "code"
+          ],
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "imports": [
+        {
+          "source": "org.springframework.http.HttpStatus",
+          "specifiers": [
+            "HttpStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "getStatus",
+        "getCode",
+        "BusinessException"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/common/FieldErrorDetail.java": {
+      "filePath": "com/example/petservice/common/FieldErrorDetail.java",
+      "contentHash": "3a1efbc80cc16dd5637d63c67c6b90eddd4421d03446901fe4c8b26e45b79201",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/common/ForbiddenException.java": {
+      "filePath": "com/example/petservice/common/ForbiddenException.java",
+      "contentHash": "03cc0a01a08a2edbf3701f92fd0e70cb9f1fbf1a8761979aebbf39fa6523d080",
+      "functions": [
+        {
+          "name": "ForbiddenException",
+          "params": [
+            "message"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "ForbiddenException",
+          "methods": [
+            "ForbiddenException"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "ForbiddenException",
+        "ForbiddenException"
+      ],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/common/GlobalExceptionHandler.java": {
+      "filePath": "com/example/petservice/common/GlobalExceptionHandler.java",
+      "contentHash": "103b51d9b9d3d2f2e8869d959ce12b21e15339f54c477c85f49e4289cd804093",
+      "functions": [
+        {
+          "name": "handleBusiness",
+          "params": [
+            "ex"
+          ],
+          "returnType": "ResponseEntity<ApiError>",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "handleNotFound",
+          "params": [
+            "ex"
+          ],
+          "returnType": "ResponseEntity<ApiError>",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "handleForbidden",
+          "params": [
+            "ex"
+          ],
+          "returnType": "ResponseEntity<ApiError>",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "handleBadRequest",
+          "params": [
+            "ex"
+          ],
+          "returnType": "ResponseEntity<ApiError>",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "handleUnauthorized",
+          "params": [
+            "ex"
+          ],
+          "returnType": "ResponseEntity<ApiError>",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "handleMultipart",
+          "params": [
+            "ex"
+          ],
+          "returnType": "ResponseEntity<ApiError>",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "handleValidation",
+          "params": [
+            "ex"
+          ],
+          "returnType": "ResponseEntity<ApiError>",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "handleUnreadableBody",
+          "params": [
+            "ex"
+          ],
+          "returnType": "ResponseEntity<ApiError>",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "handleDataIntegrity",
+          "params": [
+            "ex"
+          ],
+          "returnType": "ResponseEntity<ApiError>",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "handleConcurrency",
+          "params": [
+            "ex"
+          ],
+          "returnType": "ResponseEntity<ApiError>",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "handleUnexpected",
+          "params": [
+            "ex"
+          ],
+          "returnType": "ResponseEntity<ApiError>",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "build",
+          "params": [
+            "status",
+            "message"
+          ],
+          "returnType": "ResponseEntity<ApiError>",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "build",
+          "params": [
+            "status",
+            "code",
+            "message"
+          ],
+          "returnType": "ResponseEntity<ApiError>",
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [
+        {
+          "name": "GlobalExceptionHandler",
+          "methods": [
+            "handleBusiness",
+            "handleNotFound",
+            "handleForbidden",
+            "handleBadRequest",
+            "handleUnauthorized",
+            "handleMultipart",
+            "handleValidation",
+            "handleUnreadableBody",
+            "handleDataIntegrity",
+            "handleConcurrency",
+            "handleUnexpected",
+            "build",
+            "build"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 98
+        }
+      ],
+      "imports": [
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.OptimisticLockException",
+          "specifiers": [
+            "OptimisticLockException"
+          ]
+        },
+        {
+          "source": "org.springframework.dao.CannotAcquireLockException",
+          "specifiers": [
+            "CannotAcquireLockException"
+          ]
+        },
+        {
+          "source": "org.springframework.dao.DataIntegrityViolationException",
+          "specifiers": [
+            "DataIntegrityViolationException"
+          ]
+        },
+        {
+          "source": "org.springframework.orm.ObjectOptimisticLockingFailureException",
+          "specifiers": [
+            "ObjectOptimisticLockingFailureException"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.AuthenticationException",
+          "specifiers": [
+            "AuthenticationException"
+          ]
+        },
+        {
+          "source": "org.springframework.http.HttpStatus",
+          "specifiers": [
+            "HttpStatus"
+          ]
+        },
+        {
+          "source": "org.springframework.http.ResponseEntity",
+          "specifiers": [
+            "ResponseEntity"
+          ]
+        },
+        {
+          "source": "org.springframework.security.access.AccessDeniedException",
+          "specifiers": [
+            "AccessDeniedException"
+          ]
+        },
+        {
+          "source": "org.springframework.web.multipart.support.MissingServletRequestPartException",
+          "specifiers": [
+            "MissingServletRequestPartException"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.MissingServletRequestParameterException",
+          "specifiers": [
+            "MissingServletRequestParameterException"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.MethodArgumentNotValidException",
+          "specifiers": [
+            "MethodArgumentNotValidException"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.ExceptionHandler",
+          "specifiers": [
+            "ExceptionHandler"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RestControllerAdvice",
+          "specifiers": [
+            "RestControllerAdvice"
+          ]
+        },
+        {
+          "source": "org.springframework.http.converter.HttpMessageNotReadableException",
+          "specifiers": [
+            "HttpMessageNotReadableException"
+          ]
+        },
+        {
+          "source": "org.springframework.web.multipart.MaxUploadSizeExceededException",
+          "specifiers": [
+            "MaxUploadSizeExceededException"
+          ]
+        },
+        {
+          "source": "org.springframework.web.multipart.MultipartException",
+          "specifiers": [
+            "MultipartException"
+          ]
+        }
+      ],
+      "exports": [
+        "GlobalExceptionHandler"
+      ],
+      "totalLines": 119,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/common/NotFoundException.java": {
+      "filePath": "com/example/petservice/common/NotFoundException.java",
+      "contentHash": "2501c153cb7cf97bd2429b42bed994b63dba310a3e0e921595a5c436735e34e7",
+      "functions": [
+        {
+          "name": "NotFoundException",
+          "params": [
+            "message"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "NotFoundException",
+          "methods": [
+            "NotFoundException"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "NotFoundException",
+        "NotFoundException"
+      ],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/config/SecurityConfig.java": {
+      "filePath": "com/example/petservice/config/SecurityConfig.java",
+      "contentHash": "7aa886455b2bec24b9bda43324c4d96eb9a10b559596dadf156596df446f7445",
+      "functions": [
+        {
+          "name": "securityFilterChain",
+          "params": [
+            "http",
+            "jwtFilter"
+          ],
+          "returnType": "SecurityFilterChain",
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "passwordEncoder",
+          "params": [],
+          "returnType": "PasswordEncoder",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "authenticationManager",
+          "params": [
+            "configuration"
+          ],
+          "returnType": "AuthenticationManager",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "corsConfigurationSource",
+          "params": [
+            "allowedOrigins"
+          ],
+          "returnType": "CorsConfigurationSource",
+          "exported": false,
+          "lineCount": 14
+        }
+      ],
+      "classes": [
+        {
+          "name": "SecurityConfig",
+          "methods": [
+            "securityFilterChain",
+            "passwordEncoder",
+            "authenticationManager",
+            "corsConfigurationSource"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 45
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.auth.JwtAuthenticationFilter",
+          "specifiers": [
+            "JwtAuthenticationFilter"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.beans.factory.annotation.Value",
+          "specifiers": [
+            "Value"
+          ]
+        },
+        {
+          "source": "org.springframework.context.annotation.Bean",
+          "specifiers": [
+            "Bean"
+          ]
+        },
+        {
+          "source": "org.springframework.context.annotation.Configuration",
+          "specifiers": [
+            "Configuration"
+          ]
+        },
+        {
+          "source": "org.springframework.http.HttpMethod",
+          "specifiers": [
+            "HttpMethod"
+          ]
+        },
+        {
+          "source": "org.springframework.security.authentication.AuthenticationManager",
+          "specifiers": [
+            "AuthenticationManager"
+          ]
+        },
+        {
+          "source": "org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration",
+          "specifiers": [
+            "AuthenticationConfiguration"
+          ]
+        },
+        {
+          "source": "org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity",
+          "specifiers": [
+            "EnableMethodSecurity"
+          ]
+        },
+        {
+          "source": "org.springframework.security.config.annotation.web.builders.HttpSecurity",
+          "specifiers": [
+            "HttpSecurity"
+          ]
+        },
+        {
+          "source": "org.springframework.security.config.annotation.web.configuration.EnableWebSecurity",
+          "specifiers": [
+            "EnableWebSecurity"
+          ]
+        },
+        {
+          "source": "org.springframework.security.config.http.SessionCreationPolicy",
+          "specifiers": [
+            "SessionCreationPolicy"
+          ]
+        },
+        {
+          "source": "org.springframework.security.crypto.factory.PasswordEncoderFactories",
+          "specifiers": [
+            "PasswordEncoderFactories"
+          ]
+        },
+        {
+          "source": "org.springframework.security.crypto.password.PasswordEncoder",
+          "specifiers": [
+            "PasswordEncoder"
+          ]
+        },
+        {
+          "source": "org.springframework.security.web.SecurityFilterChain",
+          "specifiers": [
+            "SecurityFilterChain"
+          ]
+        },
+        {
+          "source": "org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter",
+          "specifiers": [
+            "UsernamePasswordAuthenticationFilter"
+          ]
+        },
+        {
+          "source": "org.springframework.web.cors.CorsConfiguration",
+          "specifiers": [
+            "CorsConfiguration"
+          ]
+        },
+        {
+          "source": "org.springframework.web.cors.CorsConfigurationSource",
+          "specifiers": [
+            "CorsConfigurationSource"
+          ]
+        },
+        {
+          "source": "org.springframework.web.cors.UrlBasedCorsConfigurationSource",
+          "specifiers": [
+            "UrlBasedCorsConfigurationSource"
+          ]
+        }
+      ],
+      "exports": [
+        "SecurityConfig"
+      ],
+      "totalLines": 68,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/config/WebConfig.java": {
+      "filePath": "com/example/petservice/config/WebConfig.java",
+      "contentHash": "3a5fe64bddb44652654c84e40d68447f914b8db4b063bcc03a77c4171d61a5c6",
+      "functions": [
+        {
+          "name": "WebConfig",
+          "params": [
+            "petPhotosDir"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "addResourceHandlers",
+          "params": [
+            "registry"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [
+        {
+          "name": "WebConfig",
+          "methods": [
+            "WebConfig",
+            "addResourceHandlers"
+          ],
+          "properties": [
+            "petPhotosDir"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "imports": [
+        {
+          "source": "java.nio.file.Path",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "org.springframework.beans.factory.annotation.Value",
+          "specifiers": [
+            "Value"
+          ]
+        },
+        {
+          "source": "org.springframework.context.annotation.Configuration",
+          "specifiers": [
+            "Configuration"
+          ]
+        },
+        {
+          "source": "org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry",
+          "specifiers": [
+            "ResourceHandlerRegistry"
+          ]
+        },
+        {
+          "source": "org.springframework.web.servlet.config.annotation.WebMvcConfigurer",
+          "specifiers": [
+            "WebMvcConfigurer"
+          ]
+        }
+      ],
+      "exports": [
+        "WebConfig",
+        "addResourceHandlers",
+        "WebConfig"
+      ],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/pet/Pet.java": {
+      "filePath": "com/example/petservice/pet/Pet.java",
+      "contentHash": "260401cbaae64f4169ccb7033cac600af8eff916336999171979eaa9a933c79b",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Pet",
+          "methods": [],
+          "properties": [
+            "id",
+            "owner",
+            "name",
+            "species",
+            "breed",
+            "weightKg",
+            "notes",
+            "photoUrl"
+          ],
+          "exported": true,
+          "lineCount": 32
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.common.AuditableEntity",
+          "specifiers": [
+            "AuditableEntity"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.User",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Column",
+          "specifiers": [
+            "Column"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Entity",
+          "specifiers": [
+            "Entity"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.FetchType",
+          "specifiers": [
+            "FetchType"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.GeneratedValue",
+          "specifiers": [
+            "GeneratedValue"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.GenerationType",
+          "specifiers": [
+            "GenerationType"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Id",
+          "specifiers": [
+            "Id"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.JoinColumn",
+          "specifiers": [
+            "JoinColumn"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.ManyToOne",
+          "specifiers": [
+            "ManyToOne"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Table",
+          "specifiers": [
+            "Table"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "lombok.Getter",
+          "specifiers": [
+            "Getter"
+          ]
+        },
+        {
+          "source": "lombok.Setter",
+          "specifiers": [
+            "Setter"
+          ]
+        },
+        {
+          "source": "org.hibernate.annotations.SQLDelete",
+          "specifiers": [
+            "SQLDelete"
+          ]
+        },
+        {
+          "source": "org.hibernate.annotations.Where",
+          "specifiers": [
+            "Where"
+          ]
+        }
+      ],
+      "exports": [
+        "Pet"
+      ],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/pet/PetController.java": {
+      "filePath": "com/example/petservice/pet/PetController.java",
+      "contentHash": "a70adc25245af84ae21f6559be317e6112ed5033380a56784edf7b6f57a0698b",
+      "functions": [
+        {
+          "name": "PetController",
+          "params": [
+            "petService"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "create",
+          "params": [
+            "user",
+            "request"
+          ],
+          "returnType": "PetResponse",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "listMine",
+          "params": [
+            "user"
+          ],
+          "returnType": "List<PetResponse>",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "update",
+          "params": [
+            "user",
+            "id",
+            "request"
+          ],
+          "returnType": "PetResponse",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "delete",
+          "params": [
+            "user",
+            "id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "uploadPhoto",
+          "params": [
+            "user",
+            "id",
+            "file"
+          ],
+          "returnType": "PetResponse",
+          "exported": false,
+          "lineCount": 8
+        }
+      ],
+      "classes": [
+        {
+          "name": "PetController",
+          "methods": [
+            "PetController",
+            "create",
+            "listMine",
+            "update",
+            "delete",
+            "uploadPhoto"
+          ],
+          "properties": [
+            "petService"
+          ],
+          "exported": true,
+          "lineCount": 43
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.auth.AuthUserDetails",
+          "specifiers": [
+            "AuthUserDetails"
+          ]
+        },
+        {
+          "source": "com.example.petservice.pet.PetDtos.CreatePetRequest",
+          "specifiers": [
+            "CreatePetRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.pet.PetDtos.PetResponse",
+          "specifiers": [
+            "PetResponse"
+          ]
+        },
+        {
+          "source": "com.example.petservice.pet.PetDtos.UpdatePetRequest",
+          "specifiers": [
+            "UpdatePetRequest"
+          ]
+        },
+        {
+          "source": "jakarta.validation.Valid",
+          "specifiers": [
+            "Valid"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.http.HttpStatus",
+          "specifiers": [
+            "HttpStatus"
+          ]
+        },
+        {
+          "source": "org.springframework.security.core.annotation.AuthenticationPrincipal",
+          "specifiers": [
+            "AuthenticationPrincipal"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.DeleteMapping",
+          "specifiers": [
+            "DeleteMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.GetMapping",
+          "specifiers": [
+            "GetMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.PathVariable",
+          "specifiers": [
+            "PathVariable"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.PostMapping",
+          "specifiers": [
+            "PostMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.PutMapping",
+          "specifiers": [
+            "PutMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.ResponseStatus",
+          "specifiers": [
+            "ResponseStatus"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RequestBody",
+          "specifiers": [
+            "RequestBody"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RequestMapping",
+          "specifiers": [
+            "RequestMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RequestParam",
+          "specifiers": [
+            "RequestParam"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RestController",
+          "specifiers": [
+            "RestController"
+          ]
+        },
+        {
+          "source": "org.springframework.web.multipart.MultipartFile",
+          "specifiers": [
+            "MultipartFile"
+          ]
+        }
+      ],
+      "exports": [
+        "PetController",
+        "PetController"
+      ],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/pet/PetDtos.java": {
+      "filePath": "com/example/petservice/pet/PetDtos.java",
+      "contentHash": "1cda6da4679ae4de9f30b858704b4a94a726e74e3917a1d0385363160087f4dc",
+      "functions": [
+        {
+          "name": "PetDtos",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "PetDtos",
+          "methods": [
+            "PetDtos"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 30
+        }
+      ],
+      "imports": [
+        {
+          "source": "jakarta.validation.constraints.DecimalMin",
+          "specifiers": [
+            "DecimalMin"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints.NotBlank",
+          "specifiers": [
+            "NotBlank"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints.NotNull",
+          "specifiers": [
+            "NotNull"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints.Size",
+          "specifiers": [
+            "Size"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        }
+      ],
+      "exports": [
+        "PetDtos"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/pet/PetMapper.java": {
+      "filePath": "com/example/petservice/pet/PetMapper.java",
+      "contentHash": "c84b33c97a8ee12e20e865dbe637ed51854a604bab7372e32ffcb308ba28f161",
+      "functions": [
+        {
+          "name": "toResponse",
+          "params": [
+            "pet"
+          ],
+          "returnType": "PetResponse",
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [
+        {
+          "name": "PetMapper",
+          "methods": [
+            "toResponse"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.pet.PetDtos.PetResponse",
+          "specifiers": [
+            "PetResponse"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Component",
+          "specifiers": [
+            "Component"
+          ]
+        }
+      ],
+      "exports": [
+        "toResponse",
+        "PetMapper"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/pet/PetNotFoundException.java": {
+      "filePath": "com/example/petservice/pet/PetNotFoundException.java",
+      "contentHash": "ff2b15f0eee42a5993fbcce14d39974c51396868a438efde6c6d0864f4c96fe1",
+      "functions": [
+        {
+          "name": "PetNotFoundException",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "PetNotFoundException",
+          "methods": [
+            "PetNotFoundException"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.common.BusinessException",
+          "specifiers": [
+            "BusinessException"
+          ]
+        },
+        {
+          "source": "org.springframework.http.HttpStatus",
+          "specifiers": [
+            "HttpStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "PetNotFoundException",
+        "PetNotFoundException"
+      ],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/pet/PetPhotoStorageService.java": {
+      "filePath": "com/example/petservice/pet/PetPhotoStorageService.java",
+      "contentHash": "baf0263f26393662f4917eeedba743dc3fa8f3af65889834a5092da585ccea2c",
+      "functions": [
+        {
+          "name": "PetPhotoStorageService",
+          "params": [
+            "petPhotosDir"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "store",
+          "params": [
+            "petId",
+            "file"
+          ],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "replace",
+          "params": [
+            "petId",
+            "file",
+            "oldPhotoUrl"
+          ],
+          "returnType": "String",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "delete",
+          "params": [
+            "photoUrl"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [
+        {
+          "name": "PetPhotoStorageService",
+          "methods": [
+            "PetPhotoStorageService",
+            "store",
+            "replace",
+            "delete"
+          ],
+          "properties": [
+            "log",
+            "EXTENSIONS_BY_CONTENT_TYPE",
+            "petPhotosDir"
+          ],
+          "exported": true,
+          "lineCount": 62
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.common.BadRequestException",
+          "specifiers": [
+            "BadRequestException"
+          ]
+        },
+        {
+          "source": "java.io.IOException",
+          "specifiers": [
+            "IOException"
+          ]
+        },
+        {
+          "source": "java.io.InputStream",
+          "specifiers": [
+            "InputStream"
+          ]
+        },
+        {
+          "source": "java.nio.file.Files",
+          "specifiers": [
+            "Files"
+          ]
+        },
+        {
+          "source": "java.nio.file.Path",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "java.nio.file.StandardCopyOption",
+          "specifiers": [
+            "StandardCopyOption"
+          ]
+        },
+        {
+          "source": "java.util.Map",
+          "specifiers": [
+            "Map"
+          ]
+        },
+        {
+          "source": "java.util.UUID",
+          "specifiers": [
+            "UUID"
+          ]
+        },
+        {
+          "source": "org.springframework.beans.factory.annotation.Value",
+          "specifiers": [
+            "Value"
+          ]
+        },
+        {
+          "source": "org.slf4j.Logger",
+          "specifiers": [
+            "Logger"
+          ]
+        },
+        {
+          "source": "org.slf4j.LoggerFactory",
+          "specifiers": [
+            "LoggerFactory"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Service",
+          "specifiers": [
+            "Service"
+          ]
+        },
+        {
+          "source": "org.springframework.web.multipart.MultipartFile",
+          "specifiers": [
+            "MultipartFile"
+          ]
+        }
+      ],
+      "exports": [
+        "PetPhotoStorageService",
+        "store",
+        "replace",
+        "delete",
+        "PetPhotoStorageService"
+      ],
+      "totalLines": 79,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/pet/PetRepository.java": {
+      "filePath": "com/example/petservice/pet/PetRepository.java",
+      "contentHash": "3ee671a5b161d41fb7c7e17d65837f6ae2737404be1866fb837dd2bbab46513c",
+      "functions": [],
+      "classes": [
+        {
+          "name": "PetRepository",
+          "methods": [
+            "findByOwnerId",
+            "existsByOwnerId",
+            "hardDeleteByIdWithoutBookings"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "imports": [
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.data.jpa.repository.JpaRepository",
+          "specifiers": [
+            "JpaRepository"
+          ]
+        },
+        {
+          "source": "org.springframework.data.jpa.repository.Modifying",
+          "specifiers": [
+            "Modifying"
+          ]
+        },
+        {
+          "source": "org.springframework.data.jpa.repository.Query",
+          "specifiers": [
+            "Query"
+          ]
+        },
+        {
+          "source": "org.springframework.data.repository.query.Param",
+          "specifiers": [
+            "Param"
+          ]
+        }
+      ],
+      "exports": [
+        "PetRepository"
+      ],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/pet/PetService.java": {
+      "filePath": "com/example/petservice/pet/PetService.java",
+      "contentHash": "36b34397d10da0ec2598cb9d518f139b7580f713ba96f39934b305d339c4b706",
+      "functions": [
+        {
+          "name": "PetService",
+          "params": [
+            "pets",
+            "users",
+            "bookings",
+            "mapper",
+            "photoStorage"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "create",
+          "params": [
+            "currentUser",
+            "request"
+          ],
+          "returnType": "PetResponse",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "listMine",
+          "params": [
+            "currentUser"
+          ],
+          "returnType": "List<PetResponse>",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "update",
+          "params": [
+            "currentUser",
+            "id",
+            "request"
+          ],
+          "returnType": "PetResponse",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "delete",
+          "params": [
+            "currentUser",
+            "id"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "uploadPhoto",
+          "params": [
+            "currentUser",
+            "id",
+            "file"
+          ],
+          "returnType": "PetResponse",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "findOwnedPet",
+          "params": [
+            "currentUser",
+            "id"
+          ],
+          "returnType": "Pet",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "requireCustomer",
+          "params": [
+            "currentUser"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "PetService",
+          "methods": [
+            "PetService",
+            "create",
+            "listMine",
+            "update",
+            "delete",
+            "uploadPhoto",
+            "findOwnedPet",
+            "requireCustomer"
+          ],
+          "properties": [
+            "pets",
+            "users",
+            "bookings",
+            "mapper",
+            "photoStorage"
+          ],
+          "exported": true,
+          "lineCount": 93
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.auth.CurrentUser",
+          "specifiers": [
+            "CurrentUser"
+          ]
+        },
+        {
+          "source": "com.example.petservice.booking.BookingRepository",
+          "specifiers": [
+            "BookingRepository"
+          ]
+        },
+        {
+          "source": "com.example.petservice.common.BadRequestException",
+          "specifiers": [
+            "BadRequestException"
+          ]
+        },
+        {
+          "source": "com.example.petservice.common.ForbiddenException",
+          "specifiers": [
+            "ForbiddenException"
+          ]
+        },
+        {
+          "source": "com.example.petservice.common.NotFoundException",
+          "specifiers": [
+            "NotFoundException"
+          ]
+        },
+        {
+          "source": "com.example.petservice.pet.PetDtos.CreatePetRequest",
+          "specifiers": [
+            "CreatePetRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.pet.PetDtos.PetResponse",
+          "specifiers": [
+            "PetResponse"
+          ]
+        },
+        {
+          "source": "com.example.petservice.pet.PetDtos.UpdatePetRequest",
+          "specifiers": [
+            "UpdatePetRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.Role",
+          "specifiers": [
+            "Role"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.User",
+          "specifiers": [
+            "User"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.UserRepository",
+          "specifiers": [
+            "UserRepository"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Service",
+          "specifiers": [
+            "Service"
+          ]
+        },
+        {
+          "source": "org.springframework.transaction.annotation.Transactional",
+          "specifiers": [
+            "Transactional"
+          ]
+        }
+      ],
+      "exports": [
+        "PetService",
+        "create",
+        "listMine",
+        "update",
+        "delete",
+        "uploadPhoto",
+        "PetService"
+      ],
+      "totalLines": 111,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/servicecatalog/ServiceCatalog.java": {
+      "filePath": "com/example/petservice/servicecatalog/ServiceCatalog.java",
+      "contentHash": "81f696ade9be8fa188f088533f557ae7b30706e2b38aada5c3281f5d58c953bb",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ServiceCatalog",
+          "methods": [],
+          "properties": [
+            "id",
+            "name",
+            "description",
+            "price",
+            "durationMinutes",
+            "active"
+          ],
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "imports": [
+        {
+          "source": "jakarta.persistence.Column",
+          "specifiers": [
+            "Column"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Entity",
+          "specifiers": [
+            "Entity"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.GeneratedValue",
+          "specifiers": [
+            "GeneratedValue"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.GenerationType",
+          "specifiers": [
+            "GenerationType"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Id",
+          "specifiers": [
+            "Id"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Table",
+          "specifiers": [
+            "Table"
+          ]
+        },
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        },
+        {
+          "source": "lombok.Getter",
+          "specifiers": [
+            "Getter"
+          ]
+        },
+        {
+          "source": "lombok.Setter",
+          "specifiers": [
+            "Setter"
+          ]
+        }
+      ],
+      "exports": [
+        "ServiceCatalog"
+      ],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/servicecatalog/ServiceCatalogController.java": {
+      "filePath": "com/example/petservice/servicecatalog/ServiceCatalogController.java",
+      "contentHash": "0e5539f2f77901bd4135d87dc0f57b413e35ecde071ac52f87d1b6dcf75bb77d",
+      "functions": [
+        {
+          "name": "ServiceCatalogController",
+          "params": [
+            "serviceCatalogService"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "list",
+          "params": [],
+          "returnType": "List<ServiceCatalogResponse>",
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [
+        {
+          "name": "ServiceCatalogController",
+          "methods": [
+            "ServiceCatalogController",
+            "list"
+          ],
+          "properties": [
+            "serviceCatalogService"
+          ],
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.servicecatalog.ServiceCatalogDtos.ServiceCatalogResponse",
+          "specifiers": [
+            "ServiceCatalogResponse"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.GetMapping",
+          "specifiers": [
+            "GetMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RequestMapping",
+          "specifiers": [
+            "RequestMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RestController",
+          "specifiers": [
+            "RestController"
+          ]
+        }
+      ],
+      "exports": [
+        "ServiceCatalogController",
+        "ServiceCatalogController"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/servicecatalog/ServiceCatalogDtos.java": {
+      "filePath": "com/example/petservice/servicecatalog/ServiceCatalogDtos.java",
+      "contentHash": "b37683ee18d3ad51b7ebbd1dfdc94aac054af46d781d5aaccbfcef184b12e964",
+      "functions": [
+        {
+          "name": "ServiceCatalogDtos",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "ServiceCatalogDtos",
+          "methods": [
+            "ServiceCatalogDtos"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "java.math.BigDecimal",
+          "specifiers": [
+            "BigDecimal"
+          ]
+        }
+      ],
+      "exports": [
+        "ServiceCatalogDtos"
+      ],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/servicecatalog/ServiceCatalogMapper.java": {
+      "filePath": "com/example/petservice/servicecatalog/ServiceCatalogMapper.java",
+      "contentHash": "6a2f67ed59d696dc447b24c1bdfdaaf2c1d1407d6574968c0e8f19f9e4408846",
+      "functions": [
+        {
+          "name": "toResponse",
+          "params": [
+            "service"
+          ],
+          "returnType": "ServiceCatalogResponse",
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [
+        {
+          "name": "ServiceCatalogMapper",
+          "methods": [
+            "toResponse"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.servicecatalog.ServiceCatalogDtos.ServiceCatalogResponse",
+          "specifiers": [
+            "ServiceCatalogResponse"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Component",
+          "specifiers": [
+            "Component"
+          ]
+        }
+      ],
+      "exports": [
+        "toResponse",
+        "ServiceCatalogMapper"
+      ],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/servicecatalog/ServiceCatalogRepository.java": {
+      "filePath": "com/example/petservice/servicecatalog/ServiceCatalogRepository.java",
+      "contentHash": "f20389018ba89eb7ba6191d3c8a55e02b76e459052293d3c08fd3cc28243ea9d",
+      "functions": [],
+      "classes": [
+        {
+          "name": "ServiceCatalogRepository",
+          "methods": [
+            "findByActiveTrueOrderByNameAsc"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "imports": [
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.data.jpa.repository.JpaRepository",
+          "specifiers": [
+            "JpaRepository"
+          ]
+        }
+      ],
+      "exports": [
+        "ServiceCatalogRepository"
+      ],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/servicecatalog/ServiceCatalogService.java": {
+      "filePath": "com/example/petservice/servicecatalog/ServiceCatalogService.java",
+      "contentHash": "1df7ec16af15d2b322732ef569b3b6778709a50c04b4471d11a548816cef4fa2",
+      "functions": [
+        {
+          "name": "ServiceCatalogService",
+          "params": [
+            "services",
+            "mapper"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "activeServices",
+          "params": [],
+          "returnType": "List<ServiceCatalogResponse>",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [
+        {
+          "name": "ServiceCatalogService",
+          "methods": [
+            "ServiceCatalogService",
+            "activeServices"
+          ],
+          "properties": [
+            "services",
+            "mapper"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.servicecatalog.ServiceCatalogDtos.ServiceCatalogResponse",
+          "specifiers": [
+            "ServiceCatalogResponse"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Service",
+          "specifiers": [
+            "Service"
+          ]
+        },
+        {
+          "source": "org.springframework.transaction.annotation.Transactional",
+          "specifiers": [
+            "Transactional"
+          ]
+        }
+      ],
+      "exports": [
+        "ServiceCatalogService",
+        "activeServices",
+        "ServiceCatalogService"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/servicecatalog/ServiceNotFoundException.java": {
+      "filePath": "com/example/petservice/servicecatalog/ServiceNotFoundException.java",
+      "contentHash": "0449b6767dfd7c43f6fb62a4789afca05454b1216d6c9f5a6902e62510ffb53c",
+      "functions": [
+        {
+          "name": "ServiceNotFoundException",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "ServiceNotFoundException",
+          "methods": [
+            "ServiceNotFoundException"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.common.BusinessException",
+          "specifiers": [
+            "BusinessException"
+          ]
+        },
+        {
+          "source": "org.springframework.http.HttpStatus",
+          "specifiers": [
+            "HttpStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "ServiceNotFoundException",
+        "ServiceNotFoundException"
+      ],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/user/AdminUserController.java": {
+      "filePath": "com/example/petservice/user/AdminUserController.java",
+      "contentHash": "f86159c18e02fdd81147b0bfe191f3f759512e8d848f013041064d4b637f4c17",
+      "functions": [
+        {
+          "name": "AdminUserController",
+          "params": [
+            "adminUserService"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "list",
+          "params": [
+            "role"
+          ],
+          "returnType": "List<AdminUserResponse>",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "listDeleted",
+          "params": [],
+          "returnType": "List<DeletedAdminUserResponse>",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "create",
+          "params": [
+            "request"
+          ],
+          "returnType": "AdminUserResponse",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "update",
+          "params": [
+            "id",
+            "request"
+          ],
+          "returnType": "AdminUserResponse",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "delete",
+          "params": [
+            "id"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "restore",
+          "params": [
+            "id"
+          ],
+          "returnType": "AdminUserResponse",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "AdminUserController",
+          "methods": [
+            "AdminUserController",
+            "list",
+            "listDeleted",
+            "create",
+            "update",
+            "delete",
+            "restore"
+          ],
+          "properties": [
+            "adminUserService"
+          ],
+          "exported": true,
+          "lineCount": 43
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.user.AdminUserDtos.AdminUserResponse",
+          "specifiers": [
+            "AdminUserResponse"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.AdminUserDtos.CreateAdminUserRequest",
+          "specifiers": [
+            "CreateAdminUserRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.AdminUserDtos.DeletedAdminUserResponse",
+          "specifiers": [
+            "DeletedAdminUserResponse"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.AdminUserDtos.UpdateAdminUserRequest",
+          "specifiers": [
+            "UpdateAdminUserRequest"
+          ]
+        },
+        {
+          "source": "jakarta.validation.Valid",
+          "specifiers": [
+            "Valid"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.http.HttpStatus",
+          "specifiers": [
+            "HttpStatus"
+          ]
+        },
+        {
+          "source": "org.springframework.security.access.prepost.PreAuthorize",
+          "specifiers": [
+            "PreAuthorize"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.DeleteMapping",
+          "specifiers": [
+            "DeleteMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.GetMapping",
+          "specifiers": [
+            "GetMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.PathVariable",
+          "specifiers": [
+            "PathVariable"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.PostMapping",
+          "specifiers": [
+            "PostMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.PatchMapping",
+          "specifiers": [
+            "PatchMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.PutMapping",
+          "specifiers": [
+            "PutMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RequestBody",
+          "specifiers": [
+            "RequestBody"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RequestMapping",
+          "specifiers": [
+            "RequestMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RequestParam",
+          "specifiers": [
+            "RequestParam"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.ResponseStatus",
+          "specifiers": [
+            "ResponseStatus"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RestController",
+          "specifiers": [
+            "RestController"
+          ]
+        }
+      ],
+      "exports": [
+        "AdminUserController",
+        "AdminUserController"
+      ],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/user/AdminUserDtos.java": {
+      "filePath": "com/example/petservice/user/AdminUserDtos.java",
+      "contentHash": "329c407560a1f545955fbd5f8d3f05ed54f7ed4a70d69178c5a185be736634a1",
+      "functions": [
+        {
+          "name": "AdminUserDtos",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "AdminUserDtos",
+          "methods": [
+            "AdminUserDtos"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 35
+        }
+      ],
+      "imports": [
+        {
+          "source": "jakarta.validation.constraints.Email",
+          "specifiers": [
+            "Email"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints.NotBlank",
+          "specifiers": [
+            "NotBlank"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints.NotNull",
+          "specifiers": [
+            "NotNull"
+          ]
+        },
+        {
+          "source": "jakarta.validation.constraints.Size",
+          "specifiers": [
+            "Size"
+          ]
+        },
+        {
+          "source": "java.time.OffsetDateTime",
+          "specifiers": [
+            "OffsetDateTime"
+          ]
+        }
+      ],
+      "exports": [
+        "AdminUserDtos"
+      ],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/user/AdminUserService.java": {
+      "filePath": "com/example/petservice/user/AdminUserService.java",
+      "contentHash": "d4144b4aa0b11266ce5ef8ac527b05573a8e85b63e3ee942c855ad19481e9255",
+      "functions": [
+        {
+          "name": "AdminUserService",
+          "params": [
+            "users",
+            "bookings",
+            "passwordEncoder",
+            "jdbcTemplate"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "list",
+          "params": [
+            "role"
+          ],
+          "returnType": "List<AdminUserResponse>",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "listDeleted",
+          "params": [],
+          "returnType": "List<DeletedAdminUserResponse>",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "get",
+          "params": [
+            "id"
+          ],
+          "returnType": "AdminUserResponse",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "create",
+          "params": [
+            "request"
+          ],
+          "returnType": "AdminUserResponse",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "update",
+          "params": [
+            "id",
+            "request"
+          ],
+          "returnType": "AdminUserResponse",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "delete",
+          "params": [
+            "id"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "restore",
+          "params": [
+            "id"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "findManagedUser",
+          "params": [
+            "id"
+          ],
+          "returnType": "User",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "requireManagedRole",
+          "params": [
+            "role"
+          ],
+          "returnType": "void",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "normalizeEmail",
+          "params": [
+            "email"
+          ],
+          "returnType": "String",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "toResponse",
+          "params": [
+            "user"
+          ],
+          "returnType": "AdminUserResponse",
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [
+        {
+          "name": "AdminUserService",
+          "methods": [
+            "AdminUserService",
+            "list",
+            "listDeleted",
+            "get",
+            "create",
+            "update",
+            "delete",
+            "restore",
+            "findManagedUser",
+            "requireManagedRole",
+            "normalizeEmail",
+            "toResponse"
+          ],
+          "properties": [
+            "users",
+            "bookings",
+            "passwordEncoder",
+            "jdbcTemplate"
+          ],
+          "exported": true,
+          "lineCount": 137
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.booking.BookingRepository",
+          "specifiers": [
+            "BookingRepository"
+          ]
+        },
+        {
+          "source": "com.example.petservice.booking.BookingStatus",
+          "specifiers": [
+            "BookingStatus"
+          ]
+        },
+        {
+          "source": "com.example.petservice.common.BadRequestException",
+          "specifiers": [
+            "BadRequestException"
+          ]
+        },
+        {
+          "source": "com.example.petservice.common.NotFoundException",
+          "specifiers": [
+            "NotFoundException"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.AdminUserDtos.AdminUserResponse",
+          "specifiers": [
+            "AdminUserResponse"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.AdminUserDtos.CreateAdminUserRequest",
+          "specifiers": [
+            "CreateAdminUserRequest"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.AdminUserDtos.DeletedAdminUserResponse",
+          "specifiers": [
+            "DeletedAdminUserResponse"
+          ]
+        },
+        {
+          "source": "com.example.petservice.user.AdminUserDtos.UpdateAdminUserRequest",
+          "specifiers": [
+            "UpdateAdminUserRequest"
+          ]
+        },
+        {
+          "source": "java.util.Comparator",
+          "specifiers": [
+            "Comparator"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.jdbc.core.JdbcTemplate",
+          "specifiers": [
+            "JdbcTemplate"
+          ]
+        },
+        {
+          "source": "org.springframework.security.crypto.password.PasswordEncoder",
+          "specifiers": [
+            "PasswordEncoder"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Service",
+          "specifiers": [
+            "Service"
+          ]
+        },
+        {
+          "source": "org.springframework.transaction.annotation.Transactional",
+          "specifiers": [
+            "Transactional"
+          ]
+        }
+      ],
+      "exports": [
+        "AdminUserService",
+        "list",
+        "listDeleted",
+        "get",
+        "create",
+        "update",
+        "delete",
+        "restore",
+        "AdminUserService"
+      ],
+      "totalLines": 155,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/user/Role.java": {
+      "filePath": "com/example/petservice/user/Role.java",
+      "contentHash": "f79fa7d36152e9a4be2f91b16f09552a64abd5f07c25f3e02e7ac518638f2b76",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/user/StaffController.java": {
+      "filePath": "com/example/petservice/user/StaffController.java",
+      "contentHash": "8e89b68a28e79754696ddb156135e772cd41a5c4dbe16acf6da4348dc5c0f709",
+      "functions": [
+        {
+          "name": "StaffController",
+          "params": [
+            "staffService"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "listStaff",
+          "params": [],
+          "returnType": "List<StaffResponse>",
+          "exported": false,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "StaffController",
+          "methods": [
+            "StaffController",
+            "listStaff"
+          ],
+          "properties": [
+            "staffService"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.user.UserDtos.StaffResponse",
+          "specifiers": [
+            "StaffResponse"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.security.access.prepost.PreAuthorize",
+          "specifiers": [
+            "PreAuthorize"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.GetMapping",
+          "specifiers": [
+            "GetMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RequestMapping",
+          "specifiers": [
+            "RequestMapping"
+          ]
+        },
+        {
+          "source": "org.springframework.web.bind.annotation.RestController",
+          "specifiers": [
+            "RestController"
+          ]
+        }
+      ],
+      "exports": [
+        "StaffController",
+        "StaffController"
+      ],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/user/StaffService.java": {
+      "filePath": "com/example/petservice/user/StaffService.java",
+      "contentHash": "f8481b81cd467786a781da746c768830593c9fddfa76940b042027fbaa98750d",
+      "functions": [
+        {
+          "name": "StaffService",
+          "params": [
+            "users",
+            "mapper"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "listStaff",
+          "params": [],
+          "returnType": "List<StaffResponse>",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [
+        {
+          "name": "StaffService",
+          "methods": [
+            "StaffService",
+            "listStaff"
+          ],
+          "properties": [
+            "users",
+            "mapper"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.user.UserDtos.StaffResponse",
+          "specifiers": [
+            "StaffResponse"
+          ]
+        },
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Service",
+          "specifiers": [
+            "Service"
+          ]
+        },
+        {
+          "source": "org.springframework.transaction.annotation.Transactional",
+          "specifiers": [
+            "Transactional"
+          ]
+        }
+      ],
+      "exports": [
+        "StaffService",
+        "listStaff",
+        "StaffService"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/user/User.java": {
+      "filePath": "com/example/petservice/user/User.java",
+      "contentHash": "9f31301412457bfd289d8db1883c61b551b88e29f981d88014bc8ea0370728f9",
+      "functions": [],
+      "classes": [
+        {
+          "name": "User",
+          "methods": [],
+          "properties": [
+            "id",
+            "fullName",
+            "email",
+            "passwordHash",
+            "role"
+          ],
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.common.AuditableEntity",
+          "specifiers": [
+            "AuditableEntity"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Column",
+          "specifiers": [
+            "Column"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Entity",
+          "specifiers": [
+            "Entity"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.EnumType",
+          "specifiers": [
+            "EnumType"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Enumerated",
+          "specifiers": [
+            "Enumerated"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.GeneratedValue",
+          "specifiers": [
+            "GeneratedValue"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.GenerationType",
+          "specifiers": [
+            "GenerationType"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Id",
+          "specifiers": [
+            "Id"
+          ]
+        },
+        {
+          "source": "jakarta.persistence.Table",
+          "specifiers": [
+            "Table"
+          ]
+        },
+        {
+          "source": "lombok.Getter",
+          "specifiers": [
+            "Getter"
+          ]
+        },
+        {
+          "source": "lombok.Setter",
+          "specifiers": [
+            "Setter"
+          ]
+        },
+        {
+          "source": "org.hibernate.annotations.SQLDelete",
+          "specifiers": [
+            "SQLDelete"
+          ]
+        },
+        {
+          "source": "org.hibernate.annotations.Where",
+          "specifiers": [
+            "Where"
+          ]
+        }
+      ],
+      "exports": [
+        "User"
+      ],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/user/UserDtos.java": {
+      "filePath": "com/example/petservice/user/UserDtos.java",
+      "contentHash": "21f806214c985ddbe2ff9fb2ad6fa4181b193169ba423056010922bcdc101c4b",
+      "functions": [
+        {
+          "name": "UserDtos",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [
+        {
+          "name": "UserDtos",
+          "methods": [
+            "UserDtos"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "UserDtos"
+      ],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/user/UserMapper.java": {
+      "filePath": "com/example/petservice/user/UserMapper.java",
+      "contentHash": "60d813a98d35de6542a9e00ef0d5c3c4d0dcc93f287d2a32708dc1fe2694ca7b",
+      "functions": [
+        {
+          "name": "toStaffResponse",
+          "params": [
+            "user"
+          ],
+          "returnType": "StaffResponse",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "UserMapper",
+          "methods": [
+            "toStaffResponse"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "com.example.petservice.user.UserDtos.StaffResponse",
+          "specifiers": [
+            "StaffResponse"
+          ]
+        },
+        {
+          "source": "org.springframework.stereotype.Component",
+          "specifiers": [
+            "Component"
+          ]
+        }
+      ],
+      "exports": [
+        "toStaffResponse",
+        "UserMapper"
+      ],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "com/example/petservice/user/UserRepository.java": {
+      "filePath": "com/example/petservice/user/UserRepository.java",
+      "contentHash": "0b39dd680469bf2d966e8a83ee0cc6aabbee9a1e11047f80dc5694dd8ae0cd5f",
+      "functions": [],
+      "classes": [
+        {
+          "name": "UserRepository",
+          "methods": [
+            "findByEmail",
+            "existsByEmail",
+            "existsByEmailAndIdNot",
+            "findByRole",
+            "restoreManagedUserById"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "imports": [
+        {
+          "source": "java.util.List",
+          "specifiers": [
+            "List"
+          ]
+        },
+        {
+          "source": "java.util.Optional",
+          "specifiers": [
+            "Optional"
+          ]
+        },
+        {
+          "source": "org.springframework.data.jpa.repository.JpaRepository",
+          "specifiers": [
+            "JpaRepository"
+          ]
+        },
+        {
+          "source": "org.springframework.data.jpa.repository.Modifying",
+          "specifiers": [
+            "Modifying"
+          ]
+        },
+        {
+          "source": "org.springframework.data.jpa.repository.Query",
+          "specifiers": [
+            "Query"
+          ]
+        },
+        {
+          "source": "org.springframework.data.repository.query.Param",
+          "specifiers": [
+            "Param"
+          ]
+        }
+      ],
+      "exports": [
+        "UserRepository"
+      ],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "project": {
+    "name": "pet-service Java backend",
+    "languages": [
+      "java"
+    ],
+    "frameworks": [
+      "Spring Boot",
+      "Spring Security",
+      "Spring Data JPA",
+      "Hibernate/JPA",
+      "Jakarta Validation"
+    ],
+    "description": "Spring Boot backend source for a pet service booking system, organized around authentication, bookings, pets, service catalog, users, configuration, and shared error handling.",
+    "analyzedAt": "2026-05-24T07:32:39.260Z",
+    "gitCommitHash": "a3e9bbeba4127f7668c7fe23113ed5642c3580d6"
+  },
+  "files": 55,
+  "fileCategories": {
+    "code": 55
+  },
+  "nodeTypes": {
+    "file": 55,
+    "class": 50,
+    "function": 109
+  },
+  "edgeTypes": {
+    "contains": 159,
+    "exports": 159,
+    "imports": 55
+  },
+  "layers": [
+    "Application Entry",
+    "Authentication and Security",
+    "Booking Domain",
+    "Pet Domain",
+    "Service Catalog Domain",
+    "User and Staff Domain",
+    "Web Configuration",
+    "Shared Common Support"
+  ],
+  "tourSteps": 6,
+  "warnings": [
+    "Node 'file:com/example/petservice/common/ApiError.java' has no edges (orphan)",
+    "Node 'file:com/example/petservice/common/FieldErrorDetail.java' has no edges (orphan)"
+  ]
+}

@@ -17,6 +17,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import java.time.OffsetDateTime;
+import java.math.BigDecimal;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.SQLDelete;
@@ -57,6 +58,9 @@ public class Booking extends AuditableEntity {
 
   @Column(columnDefinition = "text")
   private String notes;
+
+  @Column(nullable = false, precision = 10, scale = 2)
+  private BigDecimal price;
 
   @Enumerated(EnumType.STRING)
   @Column(nullable = false)

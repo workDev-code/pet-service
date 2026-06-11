@@ -31,6 +31,7 @@ public final class BookingDtos {
       String address,
       String notes,
       BookingStatus status,
+      BigDecimal price,
       OffsetDateTime createdAt,
       OffsetDateTime updatedAt
   ) {}

@@ -22,6 +22,7 @@ public class BookingMapper {
         booking.getAddress(),
         booking.getNotes(),
         booking.getStatus(),
+        booking.getPrice(),
         booking.getCreatedAt(),
         booking.getUpdatedAt()
     );

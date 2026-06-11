@@ -1,6 +1,14 @@
-# Pet Service Booking Management System MVP
+# Pet Grooming Appointment Booking MVP
 
-Production-style MVP for a pet grooming booking system with role-based customer, staff, and admin workflows.
+Production-style MVP for a pet service shop where customers can register, add their pets, browse grooming services, and book grooming appointments.
+
+Core MVP journey:
+
+1. Customer creates an account or logs in.
+2. Customer adds a pet profile.
+3. Customer chooses a grooming service and appointment time.
+4. Customer submits the booking.
+5. Shop staff/admin review, assign, update, or cancel appointments as needed.
 
 ## Stack
 
@@ -31,6 +39,9 @@ pet-service-booking/
       features/
       shared/
     package.json
+  docs/
+    diagrams/
+      booking-erd.puml
   docker-compose.yml
   README.md
 ```
@@ -49,8 +60,8 @@ pgAdmin is available at `http://localhost:5051`.
 
 Default pgAdmin login:
 
-- Email: `admin@admin.com`
-- Password: `admin`
+- Email: admin@admin.com
+- Password: admin
 
 ### 2. Run Backend
 
@@ -97,20 +108,13 @@ Additional sample staff and customer accounts are seeded by Flyway migrations. T
 
 ## API Overview
 
+Core customer booking APIs:
+
 Auth:
 
 - `POST /api/auth/register`
 - `POST /api/auth/login`
 - `GET /api/auth/me`
-
-Bookings:
-
-- `POST /api/bookings`
-- `GET /api/bookings`
-- `GET /api/bookings/{id}`
-- `PATCH /api/bookings/{id}/assign`
-- `PATCH /api/bookings/{id}/status`
-- `DELETE /api/bookings/{id}`
 
 Pets:
 
@@ -118,17 +122,25 @@ Pets:
 - `GET /api/pets`
 - `PUT /api/pets/{id}`
 - `DELETE /api/pets/{id}`
-- `POST /api/pets/{id}/photo`
 
 Services:
 
 - `GET /api/services`
 
-Staff:
+Bookings:
 
+- `POST /api/bookings`
+- `GET /api/bookings`
+- `GET /api/bookings/{id}`
+- `DELETE /api/bookings/{id}`
+
+Shop operations APIs:
+
+- `PATCH /api/bookings/{id}/assign`
+- `PATCH /api/bookings/{id}/status`
 - `GET /api/staff`
 
-Admin users:
+Extended admin APIs:
 
 - `GET /api/admin/users?role=CUSTOMER`
 - `GET /api/admin/users?role=STAFF`
@@ -138,14 +150,30 @@ Admin users:
 - `GET /api/admin/users/deleted`
 - `PATCH /api/admin/users/{id}/restore`
 
+Optional pet media API:
+
+- `POST /api/pets/{id}/photo`
+
 ## Authorization Rules
 
-- `CUSTOMER` users can manage their own pets, upload pet photos, create bookings for their own pets, view their own bookings, and cancel their own active bookings.
+- `CUSTOMER` users can manage their own pets, create grooming appointments for their own pets, view their own appointments, and cancel their own active appointments.
 - `STAFF` users can view bookings assigned to them and mark assigned bookings as `COMPLETED` or `CANCELLED`.
 - `ADMIN` users can view all bookings, assign staff, and manage customer/staff accounts.
 - `ADMIN` users can list deleted customer/staff accounts and restore them.
 - `ADMIN` accounts cannot be created through public registration and cannot be deleted through normal admin user CRUD.
 - Role restrictions are enforced server-side. Frontend route guards only improve UX.
+
+## Booking Lifecycle
+
+The MVP booking lifecycle is intentionally simple:
+
+1. A customer creates a `PENDING` grooming appointment.
+2. Shop staff/admin review the request.
+3. Admin may assign a staff member, moving the appointment to `ASSIGNED`.
+4. Staff/admin complete or cancel the appointment.
+5. Customers may cancel their own active appointments.
+
+The system does not automatically calculate staff availability or perform automated assignment.
 
 ## Delete Behavior
 
@@ -177,20 +205,31 @@ Recommended flow:
 2. Use the `Pets`, `Bookings`, `Staff`, and `Admin Users` folders.
 3. For pet photo upload, choose a local image file in the `file` form-data field.
 
+## Diagrams
+
+PlantUML diagram sources live in `docs/diagrams`.
+
+- Appointment database ERD: `docs/diagrams/booking-erd.puml`
+- Customer booking flow: `docs/diagrams/booking-service/`
+- Diagram usage notes: `docs/diagrams/README.md`
+
 ## Implemented
 
 - JWT authentication with Spring Security
 - Layered backend packages with controllers, services, repositories, DTOs, mappers, and entities
 - Flyway migrations for schema and sample data
 - Soft delete for users, pets, and bookings
-- Customer pet CRUD and pet photo upload
+- Customer pet CRUD
+- Customer grooming appointment booking
+- Shop appointment assignment and status updates
+- Optional pet photo upload
 - Admin customer and staff CRUD
 - Global exception handling with clean JSON errors
 - React route protection and role guards
 - Axios auth interceptor
 - TanStack Query data fetching
 - React Hook Form and Zod validation
-- Dashboard-style pages for customer, staff, and admin workflows
+- Dashboard-style pages for customer booking and shop operations
 
 ## Intentionally Excluded
 
@@ -201,6 +240,9 @@ Recommended flow:
 - WebSockets
 - Redis, Kafka, Kubernetes, or microservices
 - Full staff scheduling and availability logic
+- Automated staff assignment
+- Multi-branch shop support
+- Loyalty, membership, reviews, or ratings
 - Production secret management beyond environment variable hooks
 
 ## Useful Environment Variables

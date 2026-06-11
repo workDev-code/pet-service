@@ -441,6 +441,394 @@
           }
         },
         {
+          "name": "Create Booking Scenarios",
+          "description": "Step by step requests for create booking production rules. Run in order: Login - Customer, Prepare Data - Select Two Customer Pets, Prepare Data - Use 90 Minute Service, then each scenario request below.",
+          "item": [
+            {
+              "name": "Prepare Data - Select Two Customer Pets",
+              "description": "Expectation: 200 OK. The current customer must have at least 2 pets. This request stores the first pet in {{petId}} and the second pet in {{petIdSecond}} for duplicate service slot testing.",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('returns at least two customer pets', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "  const json = pm.response.json();",
+                      "  pm.expect(json).to.be.an('array');",
+                      "  pm.expect(json.length).to.be.at.least(2);",
+                      "  pm.collectionVariables.set('petId', json[0].id);",
+                      "  pm.collectionVariables.set('petIdSecond', json[1].id);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/pets",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "pets"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Prepare Data - Use 90 Minute Service",
+              "description": "Expectation: 200 OK. Finds an active service with durationMinutes = 90 and stores its id in {{service90Id}}.",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('finds an active 90 minute service', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "  const json = pm.response.json();",
+                      "  pm.expect(json).to.be.an('array');",
+                      "  const service = json.find((item) => item.active === true && item.durationMinutes === 90);",
+                      "  pm.expect(service, 'Expected an active 90 minute service').to.exist;",
+                      "  pm.collectionVariables.set('service90Id', service.id);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/services",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "services"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Create Booking - Boundary Success 15:30 + 90m",
+              "description": "Expectation: 200 OK. Uses {{petId}} and {{service90Id}} with scheduledAt = 15:30 on a future day. The service ends exactly at 17:00, so create must succeed and return status PENDING.",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const target = new Date();",
+                      "target.setDate(target.getDate() + 2);",
+                      "target.setHours(15, 30, 0, 0);",
+                      "const pad = (value) => String(value).padStart(2, '0');",
+                      "const scheduledAt = `${target.getFullYear()}-${pad(target.getMonth() + 1)}-${pad(target.getDate())}T${pad(target.getHours())}:${pad(target.getMinutes())}:${pad(target.getSeconds())}`;",
+                      "pm.collectionVariables.set('scheduledAtBoundary', scheduledAt);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('creates booking at working hours boundary', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "  const json = pm.response.json();",
+                      "  pm.expect(json.id).to.be.a('number');",
+                      "  pm.expect(json.status).to.eql('PENDING');",
+                      "  pm.expect(json.service.id).to.eql(Number(pm.collectionVariables.get('service90Id')));",
+                      "  pm.expect(json.scheduledAt).to.include('15:30:00');",
+                      "  pm.collectionVariables.set('bookingIdBoundary', json.id);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"petId\": {{petId}},\n  \"serviceId\": {{service90Id}},\n  \"scheduledAt\": \"{{scheduledAtBoundary}}\",\n  \"address\": \"123 Paw Street\",\n  \"notes\": \"Boundary fit scenario\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "bookings"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Create Booking - Duration Exceeds Working Hours 16:00 + 90m",
+              "description": "Expectation: 400 BAD_REQUEST. Uses {{petId}} and {{service90Id}} with scheduledAt = 16:00 on a future day. The service would end at 17:30, so create must fail with message 'Service must finish within working hours'.",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const target = new Date();",
+                      "target.setDate(target.getDate() + 3);",
+                      "target.setHours(16, 0, 0, 0);",
+                      "const pad = (value) => String(value).padStart(2, '0');",
+                      "const scheduledAt = `${target.getFullYear()}-${pad(target.getMonth() + 1)}-${pad(target.getDate())}T${pad(target.getHours())}:${pad(target.getMinutes())}:${pad(target.getSeconds())}`;",
+                      "pm.collectionVariables.set('scheduledAtTooLate', scheduledAt);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('rejects booking when service exceeds working hours', function () {",
+                      "  pm.response.to.have.status(400);",
+                      "  const json = pm.response.json();",
+                      "  pm.expect(json.code).to.eql('BAD_REQUEST');",
+                      "  pm.expect(json.message).to.eql('Service must finish within working hours');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"petId\": {{petId}},\n  \"serviceId\": {{service90Id}},\n  \"scheduledAt\": \"{{scheduledAtTooLate}}\",\n  \"address\": \"123 Paw Street\",\n  \"notes\": \"Too late for a 90 minute service\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "bookings"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Create Booking - Duplicate Pet Slot First Request",
+              "description": "Expectation: 200 OK. Creates the first booking using {{petId}}. Run this immediately before the second duplicate pet slot request.",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const target = new Date();",
+                      "target.setDate(target.getDate() + 4);",
+                      "target.setHours(10, 0, 0, 0);",
+                      "const pad = (value) => String(value).padStart(2, '0');",
+                      "const scheduledAt = `${target.getFullYear()}-${pad(target.getMonth() + 1)}-${pad(target.getDate())}T${pad(target.getHours())}:${pad(target.getMinutes())}:${pad(target.getSeconds())}`;",
+                      "pm.collectionVariables.set('scheduledAtDuplicatePet', scheduledAt);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('creates the first booking for duplicate pet scenario', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "  const json = pm.response.json();",
+                      "  pm.expect(json.id).to.be.a('number');",
+                      "  pm.expect(json.status).to.eql('PENDING');",
+                      "  pm.collectionVariables.set('bookingIdDuplicatePetFirst', json.id);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"petId\": {{petId}},\n  \"serviceId\": {{serviceId}},\n  \"scheduledAt\": \"{{scheduledAtDuplicatePet}}\",\n  \"address\": \"123 Paw Street\",\n  \"notes\": \"First duplicate pet slot request\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "bookings"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Create Booking - Duplicate Pet Slot Second Request",
+              "description": "Expectation: 409 CONFLICT with code DUPLICATE_PET_SLOT. Reuses the same {{petId}} and {{scheduledAtDuplicatePet}} from the first request.",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('returns conflict for duplicate pet slot', function () {",
+                      "  pm.response.to.have.status(409);",
+                      "  const json = pm.response.json();",
+                      "  pm.expect(json.code).to.eql('DUPLICATE_PET_SLOT');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"petId\": {{petId}},\n  \"serviceId\": {{serviceId}},\n  \"scheduledAt\": \"{{scheduledAtDuplicatePet}}\",\n  \"address\": \"123 Paw Street\",\n  \"notes\": \"Second duplicate pet slot request\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "bookings"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Create Booking - Duplicate Service Slot First Request",
+              "description": "Expectation: 200 OK. Uses {{petId}} and {{service90Id}} with a future scheduledAt at 15:30. Run this immediately before the second duplicate service slot request.",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const target = new Date();",
+                      "target.setDate(target.getDate() + 5);",
+                      "target.setHours(15, 30, 0, 0);",
+                      "const pad = (value) => String(value).padStart(2, '0');",
+                      "const scheduledAt = `${target.getFullYear()}-${pad(target.getMonth() + 1)}-${pad(target.getDate())}T${pad(target.getHours())}:${pad(target.getMinutes())}:${pad(target.getSeconds())}`;",
+                      "pm.collectionVariables.set('scheduledAtDuplicateService', scheduledAt);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('creates the first booking for duplicate service scenario', function () {",
+                      "  pm.response.to.have.status(200);",
+                      "  const json = pm.response.json();",
+                      "  pm.expect(json.id).to.be.a('number');",
+                      "  pm.expect(json.status).to.eql('PENDING');",
+                      "  pm.expect(json.service.id).to.eql(Number(pm.collectionVariables.get('service90Id')));",
+                      "  pm.collectionVariables.set('bookingIdDuplicateServiceFirst', json.id);",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"petId\": {{petId}},\n  \"serviceId\": {{service90Id}},\n  \"scheduledAt\": \"{{scheduledAtDuplicateService}}\",\n  \"address\": \"123 Paw Street\",\n  \"notes\": \"First duplicate service slot request\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "bookings"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Create Booking - Duplicate Service Slot Second Request",
+              "description": "Expectation: 409 CONFLICT with code DUPLICATE_SERVICE_SLOT. Reuses {{service90Id}} and {{scheduledAtDuplicateService}} but switches to {{petIdSecond}} so the conflict is on service slot, not pet slot.",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('returns conflict for duplicate service slot', function () {",
+                      "  pm.response.to.have.status(409);",
+                      "  const json = pm.response.json();",
+                      "  pm.expect(json.code).to.eql('DUPLICATE_SERVICE_SLOT');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"petId\": {{petIdSecond}},\n  \"serviceId\": {{service90Id}},\n  \"scheduledAt\": \"{{scheduledAtDuplicateService}}\",\n  \"address\": \"123 Paw Street\",\n  \"notes\": \"Second duplicate service slot request\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/bookings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "bookings"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
           "name": "Create Booking",
           "event": [
             {
@@ -480,6 +868,66 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"petId\": {{petId}},\n  \"serviceId\": {{serviceId}},\n  \"scheduledAt\": \"{{scheduledAt}}\",\n  \"address\": \"123 Paw Street\",\n  \"notes\": \"Please call on arrival\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/bookings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bookings"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Booking - Duplicate Pet Slot",
+          "description": "Run Login - Customer, then Create Booking, then this request. It reuses petId and scheduledAt to verify duplicate pet slot returns 409 + DUPLICATE_PET_SLOT.",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const currentScheduledAt = pm.collectionVariables.get('scheduledAt');",
+                  "const parsedScheduledAt = currentScheduledAt ? new Date(currentScheduledAt) : null;",
+                  "if (!parsedScheduledAt || Number.isNaN(parsedScheduledAt.getTime()) || parsedScheduledAt <= new Date()) {",
+                  "  const tomorrow = new Date();",
+                  "  tomorrow.setDate(tomorrow.getDate() + 1);",
+                  "  tomorrow.setHours(10, 0, 0, 0);",
+                  "  const pad = (value) => String(value).padStart(2, '0');",
+                  "  const scheduledAt = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}T${pad(tomorrow.getHours())}:${pad(tomorrow.getMinutes())}:${pad(tomorrow.getSeconds())}`;",
+                  "  pm.collectionVariables.set('scheduledAt', scheduledAt);",
+                  "  console.log('scheduledAt was missing or expired; prepared:', scheduledAt);",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('returns conflict for duplicate pet slot', function () {",
+                  "  pm.response.to.have.status(409);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.code).to.eql('DUPLICATE_PET_SLOT');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"petId\": {{petId}},\n  \"serviceId\": {{serviceId}},\n  \"scheduledAt\": \"{{scheduledAt}}\",\n  \"address\": \"123 Paw Street\",\n  \"notes\": \"Duplicate pet slot check\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/bookings",
@@ -1278,8 +1726,24 @@
       "value": "1"
     },
     {
+      "key": "service90Id",
+      "value": "3"
+    },
+    {
       "key": "bookingId",
       "value": "1"
+    },
+    {
+      "key": "bookingIdBoundary",
+      "value": ""
+    },
+    {
+      "key": "bookingIdDuplicatePetFirst",
+      "value": ""
+    },
+    {
+      "key": "bookingIdDuplicateServiceFirst",
+      "value": ""
     },
     {
       "key": "staffId",
@@ -1299,7 +1763,27 @@
     },
     {
       "key": "scheduledAt",
-      "value": "2026-05-21T10:00:00"
+      "value": "2026-06-03T10:00:00"
+    },
+    {
+      "key": "scheduledAtBoundary",
+      "value": ""
+    },
+    {
+      "key": "scheduledAtTooLate",
+      "value": ""
+    },
+    {
+      "key": "scheduledAtDuplicatePet",
+      "value": ""
+    },
+    {
+      "key": "scheduledAtDuplicateService",
+      "value": ""
+    },
+    {
+      "key": "petIdSecond",
+      "value": "2"
     }
   ]
 }

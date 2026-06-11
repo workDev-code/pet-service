@@ -1,0 +1,21 @@
+@startuml
+title Grooming Appointment Booking Dependencies
+
+skinparam componentStyle rectangle
+skinparam linetype ortho
+
+component "BookingService\nappointment booking logic" as bookingService
+
+component "BookingRepository\nload and save appointments" as bookingRepository
+component "BookingMapper\nBooking -> BookingResponse" as bookingMapper
+component "PetRepository\nload booked pet" as petRepository
+component "UserRepository\nload customer and optional staff" as userRepository
+component "ServiceCatalogRepository\nload active service" as serviceRepository
+
+bookingService --> bookingRepository
+bookingService --> bookingMapper
+bookingService --> petRepository
+bookingService --> userRepository
+bookingService --> serviceRepository
+
+@enduml

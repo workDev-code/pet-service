@@ -1,0 +1,86 @@
+@startuml
+hide circle
+skinparam linetype ortho
+skinparam entity {
+  BackgroundColor White
+  BorderColor #334155
+  ArrowColor #475569
+}
+
+entity "grooming appointments\n(bookings)" as bookings {
+  * id : bigint <<PK>>
+  --
+  customer_id : bigint <<FK>>
+  pet_id : bigint <<FK>>
+  service_id : bigint <<FK>>
+  assigned_staff_id : bigint <<FK, nullable, shop operation>>
+  --
+  scheduled_at : timestamptz <<TIME>>
+  --
+  address : text
+  notes : text <<nullable>>
+  version : bigint
+  --
+  status : BookingStatus <<ENUM>>
+  --
+  created_at : timestamptz <<TIME>>
+  updated_at : timestamptz <<TIME>>
+  deleted_at : timestamptz <<TIME, nullable>>
+}
+
+entity "users" as users {
+  * id : bigint <<PK>>
+  --
+  full_name : varchar
+  email : varchar
+  role : Role <<ENUM>>
+}
+
+entity "pets" as pets {
+  * id : bigint <<PK>>
+  --
+  owner_id : bigint <<FK>>
+  name : varchar
+  species : varchar
+}
+
+entity "grooming services\n(service_catalog)" as services {
+  * id : bigint <<PK>>
+  --
+  name : varchar
+  price : decimal
+  duration_minutes : integer
+  active : boolean
+}
+
+enum "BookingStatus" as booking_status {
+  PENDING
+  ASSIGNED
+  COMPLETED
+  CANCELLED
+}
+
+note right of bookings
+  PK: id
+
+  FK:
+  - customer_id
+  - pet_id
+  - service_id
+  - assigned_staff_id (optional shop assignment)
+
+  Time:
+  - scheduled_at
+  - created_at
+  - updated_at
+  - deleted_at
+end note
+
+users ||--o{ bookings : "customer_id"
+users ||--o{ bookings : "assigned_staff_id"
+pets ||--o{ bookings : "pet_id"
+services ||--o{ bookings : "service_id"
+
+bookings ..> booking_status : "status"
+
+@enduml

@@ -9,14 +9,13 @@ import com.example.petservice.common.BadRequestException;
 import com.example.petservice.common.ForbiddenException;
 import com.example.petservice.common.NotFoundException;
 import com.example.petservice.pet.Pet;
-import com.example.petservice.pet.PetNotFoundException;
 import com.example.petservice.pet.PetRepository;
 import com.example.petservice.servicecatalog.ServiceCatalog;
-import com.example.petservice.servicecatalog.ServiceNotFoundException;
 import com.example.petservice.servicecatalog.ServiceCatalogRepository;
 import com.example.petservice.user.Role;
 import com.example.petservice.user.User;
 import com.example.petservice.user.UserRepository;
+import java.time.LocalTime;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
@@ -28,6 +27,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class BookingService {
+  private static final LocalTime WORKING_HOURS_START = LocalTime.of(8, 0);
+  private static final LocalTime WORKING_HOURS_END = LocalTime.of(17, 0);
+
   private final BookingRepository bookings;
   private final UserRepository users;
   private final PetRepository pets;
@@ -54,19 +56,23 @@ public class BookingService {
       throw new ForbiddenException("Only customers can create bookings");
     }
     User customer = users.findById(currentUser.id()).orElseThrow(() -> new NotFoundException("Customer not found"));
-    Pet pet = pets.findById(request.petId()).orElseThrow(PetNotFoundException::new);
+    Pet pet = pets.findById(request.petId()).orElseThrow(() -> new NotFoundException("Pet not found"));
     if (!pet.getOwner().getId().equals(currentUser.id())) {
       throw new ForbiddenException("Cannot book for another customer's pet");
     }
     ServiceCatalog service = services.findById(request.serviceId())
-        .filter(ServiceCatalog::isActive)
-        .orElseThrow(ServiceNotFoundException::new);
+        .orElseThrow(() -> new NotFoundException("Service not found"));
+    if (!service.isActive()) {
+      throw new BadRequestException("Service is inactive");
+    }
 
     OffsetDateTime scheduledAt = parseScheduledAt(request.scheduledAt());
     requireFutureScheduledAt(scheduledAt);
-    requireAvailableCreateSlot(pet.getId(), service.getId(), scheduledAt);
+    requireWithinWorkingHours(scheduledAt);
+    requireServiceFitsWithinWorkingHours(scheduledAt, service);
+    requireAvailableCreateSlot(pet.getId(), scheduledAt);
+    // TODO: Add service compatibility checks when pet/service compatibility fields are introduced.
 
-    OffsetDateTime now = OffsetDateTime.now();
     Booking booking = new Booking();
     booking.setCustomer(customer);
     booking.setPet(pet);
@@ -75,12 +81,12 @@ public class BookingService {
     booking.setAddress(request.address());
     booking.setNotes(request.notes());
     booking.setStatus(BookingStatus.PENDING);
-    booking.setCreatedAt(now);
-    booking.setUpdatedAt(now);
+    booking.setPrice(service.getPrice());
+    booking.setDeletedAt(null);
     try {
       return mapper.toResponse(bookings.saveAndFlush(booking));
     } catch (DataIntegrityViolationException ex) {
-      throw translateBookingConstraint(ex);
+      throw translateDuplicateCreateError(ex);
     }
   }
 
@@ -193,13 +199,42 @@ public class BookingService {
     }
   }
 
-  private void requireAvailableCreateSlot(Long petId, Long serviceId, OffsetDateTime scheduledAt) {
-    if (bookings.existsByPetIdAndScheduledAtAndStatusNot(petId, scheduledAt, BookingStatus.CANCELLED)) {
+  private void requireAvailableCreateSlot(Long petId, OffsetDateTime scheduledAt) {
+    if (bookings.existsByPetIdAndScheduledAtAndStatusNotAndDeletedAtIsNull(
+        petId,
+        scheduledAt,
+        BookingStatus.CANCELLED
+    )) {
       throw new DuplicatePetBookingException();
     }
-    if (bookings.existsByServiceIdAndScheduledAtAndStatusNot(serviceId, scheduledAt, BookingStatus.CANCELLED)) {
-      throw new DuplicateServiceSlotException();
+  }
+
+  private void requireWithinWorkingHours(OffsetDateTime scheduledAt) {
+    LocalTime scheduledTime = scheduledAt.toLocalTime();
+    if (scheduledTime.isBefore(WORKING_HOURS_START) || scheduledTime.isAfter(WORKING_HOURS_END)) {
+      throw new BadRequestException("Bookings are allowed only from 08:00 to 17:00");
     }
+  }
+
+  private void requireServiceFitsWithinWorkingHours(OffsetDateTime scheduledAt, ServiceCatalog service) {
+    LocalTime scheduledTime = scheduledAt.toLocalTime();
+    LocalTime endTime = scheduledTime.plusMinutes(service.getDurationMinutes());
+    if (scheduledTime.isBefore(WORKING_HOURS_START) || endTime.isAfter(WORKING_HOURS_END)) {
+      throw new BadRequestException("Service must finish within working hours");
+    }
+  }
+
+  private RuntimeException translateDuplicateCreateError(DataIntegrityViolationException ex) {
+    String message = ex.getMostSpecificCause().getMessage();
+    if (message != null) {
+      if (message.contains("ux_bookings_pet_scheduled_active")) {
+        return new DuplicatePetBookingException();
+      }
+      if (message.contains("ux_bookings_service_scheduled_active")) {
+        return new DuplicateServiceSlotException();
+      }
+    }
+    return ex;
   }
 
   private RuntimeException translateBookingConstraint(DataIntegrityViolationException ex) {
