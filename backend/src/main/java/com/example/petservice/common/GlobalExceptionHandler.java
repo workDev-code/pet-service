@@ -1,5 +1,6 @@
 package com.example.petservice.common;
 
+import java.nio.file.NoSuchFileException;
 import java.util.List;
 import jakarta.persistence.OptimisticLockException;
 import org.springframework.dao.CannotAcquireLockException;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartException;
 
@@ -91,6 +93,11 @@ public class GlobalExceptionHandler {
       }
     }
     return build(HttpStatus.CONFLICT, "DATA_INTEGRITY_CONFLICT", "Request conflicts with existing data");
+  }
+
+  @ExceptionHandler({NoResourceFoundException.class, NoSuchFileException.class})
+  ResponseEntity<ApiError> handleMissingResource(Exception ex) {
+    return build(HttpStatus.NOT_FOUND, "RESOURCE_NOT_FOUND", "Requested resource was not found");
   }
 
   @ExceptionHandler({

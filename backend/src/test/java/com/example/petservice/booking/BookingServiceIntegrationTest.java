@@ -29,8 +29,6 @@ import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.context.annotation.Bean;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -200,41 +198,4 @@ class BookingServiceIntegrationTest {
 
   private record TestData(User customer, Pet pet, ServiceCatalog service) {}
 
-  @TestConfiguration
-  static class RollbackProbeConfig {
-    @Bean
-    RollbackProbe rollbackProbe(BookingRepository bookings) {
-      return new RollbackProbe(bookings);
-    }
-  }
-
-  static class RollbackProbe {
-    private final BookingRepository bookings;
-
-    RollbackProbe(BookingRepository bookings) {
-      this.bookings = bookings;
-    }
-
-    @Transactional
-    void saveAndFlushThenFail(
-        User customer,
-        Pet pet,
-        ServiceCatalog service,
-        OffsetDateTime scheduledAt
-    ) {
-      Booking booking = new Booking();
-      booking.setCustomer(customer);
-      booking.setPet(pet);
-      booking.setService(service);
-      booking.setScheduledAt(scheduledAt);
-      booking.setAddress("123 Paw Street");
-      booking.setNotes("Rollback probe");
-      booking.setStatus(BookingStatus.PENDING);
-      booking.setPrice(service.getPrice());
-      booking.setDeletedAt(null);
-
-      bookings.saveAndFlush(booking);
-      throw new RuntimeException("boom after saveAndFlush");
-    }
-  }
 }
