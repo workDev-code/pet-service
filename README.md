@@ -1,6 +1,8 @@
-# Pet Grooming Appointment Booking MVP
+# Pet Grooming Appointment Booking
 
-Production-style MVP for a pet service shop where customers can register, add their pets, browse grooming services, and book grooming appointments.
+Full-stack booking management MVP for a pet service shop. Customers manage pets and appointments; staff and admins operate the booking workflow with server-side role checks.
+
+> **Status:** Portfolio-ready MVP — Spring Boot 3 + PostgreSQL + React/TypeScript, with Flyway migrations, JWT RBAC, Testcontainers integration tests and Docker deployment files.
 
 Core MVP journey:
 
@@ -48,20 +50,14 @@ pet-service-booking/
 
 ## Setup
 
-### 1. Start PostgreSQL and pgAdmin
+### 1. Start PostgreSQL
 
 ```bash
-cd pet-service-booking
-docker compose up -d
+cp .env.example .env
+docker compose up -d postgres
 ```
 
 PostgreSQL is exposed on `localhost:5433`.
-pgAdmin is available at `http://localhost:5051`.
-
-Default pgAdmin login:
-
-- Email: admin@admin.com
-- Password: admin
 
 ### 2. Run Backend
 
@@ -76,23 +72,30 @@ The API runs at `http://localhost:8080`.
 
 ```bash
 cd frontend
+cp .env.example .env
 npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:5173`.
+The app runs at `http://localhost:5173` (or `http://localhost:8081` when using the Docker setup below).
 
-### 4. Run Checks
-
-```bash
-cd backend
-mvn test
-```
+### 4. Full Docker Compose
 
 ```bash
-cd frontend
-npm run build
+cp .env.example .env
+docker compose up --build
 ```
+
+The `frontend` service is served by Nginx at `http://localhost:8081`; `/api` and `/uploads` are proxied to Spring Boot. PostgreSQL is not exposed publicly in this setup.
+
+### 5. Run Checks
+
+```bash
+cd backend && mvn test
+cd frontend && npm run build
+```
+
+`mvn test` runs unit tests and PostgreSQL Testcontainers integration tests. Docker must be running for integration tests.
 
 ## Sample Accounts
 
@@ -213,6 +216,24 @@ PlantUML diagram sources live in `docs/diagrams`.
 - Customer booking flow: `docs/diagrams/booking-service/`
 - Diagram usage notes: `docs/diagrams/README.md`
 
+## Test & Verification
+
+- Backend: `mvn test` — 16 unit tests + 5 PostgreSQL Testcontainers integration tests (`*IT`) pass.
+- Frontend: `npm run build` — TypeScript + Vite production build pass.
+- Database schema: 7 Flyway migrations (`V1` → `V7`), validated by Hibernate `ddl-auto: validate`.
+- Booking protection: partial unique indexes prevent duplicate pet/service/staff slots; service concurrency test runs two creates in parallel.
+- CI: `.github/workflows/ci.yml` runs backend tests and frontend build on push/PR.
+
+## Screenshots
+
+| Login | Customer bookings |
+| --- | --- |
+| ![Login](docs/screenshots/login.png) | ![Bookings](docs/screenshots/bookings.png) |
+
+| Customer pets | Admin booking operations |
+| --- | --- |
+| ![Pets](docs/screenshots/pets.png) | ![Admin bookings](docs/screenshots/admin-bookings.png) |
+
 ## Implemented
 
 - JWT authentication with Spring Security
@@ -247,16 +268,11 @@ PlantUML diagram sources live in `docs/diagrams`.
 
 ## Useful Environment Variables
 
-Backend:
+Copy `.env.example` to `.env` for Compose. Backend (direct runs):
 
-- `DB_URL`
-- `DB_USERNAME`
-- `DB_PASSWORD`
-- `JWT_SECRET`
-- `JWT_EXPIRATION_MINUTES`
-- `CORS_ALLOWED_ORIGINS`
-- `PET_PHOTOS_DIR`, defaults to `uploads/pets`
+- `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`
+- `JWT_SECRET`, `JWT_EXPIRATION_MINUTES`
+- `CORS_ALLOWED_ORIGINS`, `PET_PHOTOS_DIR`
 
 Frontend:
-
 - `VITE_API_URL`, defaults to `http://localhost:8080/api`
