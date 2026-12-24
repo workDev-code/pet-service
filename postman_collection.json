@@ -1703,7 +1703,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:8080/api"
+      "value": "http://localhost:18080/api"
     },
     {
       "key": "token",
