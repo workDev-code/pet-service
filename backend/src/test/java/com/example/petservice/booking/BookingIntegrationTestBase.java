@@ -3,7 +3,7 @@ package com.example.petservice.booking;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.time.OffsetDateTime;
-import java.time.ZoneOffset;
+import java.time.ZoneId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -63,7 +63,7 @@ abstract class BookingIntegrationTestBase {
   }
 
   protected OffsetDateTime futureWorkingHour(int plusDays, int hour) {
-    return OffsetDateTime.now(ZoneOffset.UTC)
+    return OffsetDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh"))
         .plusDays(plusDays)
         .withHour(hour)
         .withMinute(0)

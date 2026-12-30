@@ -24,16 +24,27 @@ public class JwtService {
     this.expirationMinutes = expirationMinutes;
   }
 
-  public String generateToken(User user) {
+  public String generateToken(User user, Long sessionId) {
     Instant now = Instant.now();
     return Jwts.builder()
         .subject(user.getEmail())
         .claim("userId", user.getId())
         .claim("role", user.getRole().name())
+        .claim("sid", sessionId)
         .issuedAt(Date.from(now))
         .expiration(Date.from(now.plusSeconds(expirationMinutes * 60)))
         .signWith(key)
         .compact();
+  }
+
+  public Long sessionId(Claims claims) {
+    Object value = claims.get("sid");
+    return value instanceof Number number ? number.longValue() : null;
+  }
+
+  public Long userId(Claims claims) {
+    Object value = claims.get("userId");
+    return value instanceof Number number ? number.longValue() : null;
   }
 
   public Claims parse(String token) {

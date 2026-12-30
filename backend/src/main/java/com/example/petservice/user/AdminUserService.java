@@ -4,12 +4,16 @@ import com.example.petservice.booking.BookingRepository;
 import com.example.petservice.booking.BookingStatus;
 import com.example.petservice.common.BadRequestException;
 import com.example.petservice.common.NotFoundException;
+import com.example.petservice.common.PageRequests;
+import com.example.petservice.common.PageResponse;
 import com.example.petservice.user.AdminUserDtos.AdminUserResponse;
 import com.example.petservice.user.AdminUserDtos.CreateAdminUserRequest;
 import com.example.petservice.user.AdminUserDtos.DeletedAdminUserResponse;
 import com.example.petservice.user.AdminUserDtos.UpdateAdminUserRequest;
-import java.util.Comparator;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -35,26 +39,41 @@ public class AdminUserService {
   }
 
   @Transactional(readOnly = true)
-  public List<AdminUserResponse> list(Role role) {
+  public PageResponse<AdminUserResponse> list(Role role, int page, int size) {
     if (role != null) {
       requireManagedRole(role);
     }
-    return users.findAll().stream()
-        .filter(user -> role == null || user.getRole() == role)
-        .sorted(Comparator.comparing(User::getCreatedAt).reversed())
-        .map(this::toResponse)
-        .toList();
+    PageRequest pageable = PageRequest.of(
+        PageRequests.clampPage(page),
+        PageRequests.clampSize(size),
+        Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id"))
+    );
+    Page<User> visible = role == null ? users.findAll(pageable) : users.findByRole(role, pageable);
+    return PageResponse.from(visible, this::toResponse);
   }
 
   @Transactional(readOnly = true)
-  public List<DeletedAdminUserResponse> listDeleted() {
-    return jdbcTemplate.query(
+  public PageResponse<DeletedAdminUserResponse> listDeleted(int page, int size) {
+    int safePage = PageRequests.clampPage(page);
+    int safeSize = PageRequests.clampSize(size);
+    Long count = jdbcTemplate.queryForObject(
+        """
+            select count(*)
+            from users
+            where deleted_at is not null
+              and role in ('CUSTOMER', 'STAFF')
+            """,
+        Long.class
+    );
+    long totalElements = count == null ? 0L : count;
+    List<DeletedAdminUserResponse> content = jdbcTemplate.query(
         """
             select id, full_name, email, role, created_at, updated_at, deleted_at
             from users
             where deleted_at is not null
               and role in ('CUSTOMER', 'STAFF')
-            order by deleted_at desc
+            order by deleted_at desc, id desc
+            limit ? offset ?
             """,
         (rs, rowNum) -> new DeletedAdminUserResponse(
             rs.getLong("id"),
@@ -64,8 +83,11 @@ public class AdminUserService {
             rs.getObject("created_at", java.time.OffsetDateTime.class),
             rs.getObject("updated_at", java.time.OffsetDateTime.class),
             rs.getObject("deleted_at", java.time.OffsetDateTime.class)
-        )
+        ),
+        safeSize,
+        (long) safePage * safeSize
     );
+    return PageResponse.of(content, safePage, safeSize, totalElements);
   }
 
   @Transactional(readOnly = true)

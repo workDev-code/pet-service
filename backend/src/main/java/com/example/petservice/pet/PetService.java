@@ -5,6 +5,8 @@ import com.example.petservice.booking.BookingRepository;
 import com.example.petservice.common.BadRequestException;
 import com.example.petservice.common.ForbiddenException;
 import com.example.petservice.common.NotFoundException;
+import com.example.petservice.common.PageRequests;
+import com.example.petservice.common.PageResponse;
 import com.example.petservice.pet.PetDtos.CreatePetRequest;
 import com.example.petservice.pet.PetDtos.PetResponse;
 import com.example.petservice.pet.PetDtos.UpdatePetRequest;
@@ -12,6 +14,9 @@ import com.example.petservice.user.Role;
 import com.example.petservice.user.User;
 import com.example.petservice.user.UserRepository;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -52,8 +57,20 @@ public class PetService {
   }
 
   @Transactional(readOnly = true)
-  public List<PetResponse> listMine(CurrentUser currentUser) {
-    return pets.findByOwnerId(currentUser.id()).stream().map(mapper::toResponse).toList();
+  public PageResponse<PetResponse> listMine(CurrentUser currentUser, int page, int size) {
+    PageRequest pageable = PageRequest.of(
+        PageRequests.clampPage(page),
+        PageRequests.clampSize(size),
+        Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id"))
+    );
+    Page<Pet> visible = pets.findByOwnerId(currentUser.id(), pageable);
+    return PageResponse.from(visible, mapper::toResponse);
+  }
+
+  /** Unpaginated pet list for select inputs (e.g. the create-booking form). */
+  @Transactional(readOnly = true)
+  public List<PetResponse> listMineForOptions(CurrentUser currentUser) {
+    return pets.findByOwnerIdOrderByCreatedAtDescIdDesc(currentUser.id()).stream().map(mapper::toResponse).toList();
   }
 
   @Transactional

@@ -1,6 +1,8 @@
 import { forwardRef, InputHTMLAttributes } from 'react';
 import type { FieldError } from 'react-hook-form';
-import { clsx } from 'clsx';
+import { Input as UiInput } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { cn } from '@/lib/utils';
 
 type InputError = string | FieldError | undefined;
 
@@ -22,24 +24,24 @@ function getErrorMessage(error: InputError) {
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, error, className, ...props },
+  { label, error, className, id, ...props },
   ref,
 ) {
   const errorMessage = getErrorMessage(error);
+  const inputId = id ?? props.name;
 
   return (
-    <label className="grid gap-1.5 text-sm font-medium text-slate-700">
-      {label}
-      <input
-        className={clsx(
-          'h-10 rounded-md border border-slate-300 bg-white px-3 text-sm outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-100',
-          className,
-        )}
+    <div className="grid gap-2">
+      <Label htmlFor={inputId} className={cn(errorMessage && 'text-destructive')}>{label}</Label>
+      <UiInput
+        id={inputId}
+        aria-invalid={Boolean(errorMessage)}
+        className={cn(className)}
         ref={ref}
         {...props}
       />
-      {errorMessage ? <span className="text-xs font-normal text-rose-600">{errorMessage}</span> : null}
-    </label>
+      {errorMessage ? <p className="text-xs text-destructive">{errorMessage}</p> : null}
+    </div>
   );
 });
 

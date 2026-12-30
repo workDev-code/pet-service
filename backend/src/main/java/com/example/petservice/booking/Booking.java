@@ -53,6 +53,12 @@ public class Booking extends AuditableEntity {
   @Column(nullable = false)
   private OffsetDateTime scheduledAt;
 
+  @Column(nullable = false)
+  private OffsetDateTime scheduledEndAt;
+
+  @Column(nullable = false)
+  private Integer durationMinutes;
+
   @Column(nullable = false, columnDefinition = "text")
   private String address;
 

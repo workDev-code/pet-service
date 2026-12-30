@@ -28,6 +28,8 @@ public final class BookingDtos {
       SimpleService service,
       SimpleUser assignedStaff,
       OffsetDateTime scheduledAt,
+      OffsetDateTime scheduledEndAt,
+      Integer durationMinutes,
       String address,
       String notes,
       BookingStatus status,
@@ -41,4 +43,12 @@ public final class BookingDtos {
   public record SimplePet(Long id, String name, String species, String breed) {}
 
   public record SimpleService(Long id, String name, BigDecimal price, Integer durationMinutes) {}
+
+  public record BookingStatsResponse(
+      long total,
+      long pending,
+      long assigned,
+      long completed,
+      long cancelled
+  ) {}
 }

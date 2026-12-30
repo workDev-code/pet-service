@@ -15,6 +15,7 @@ import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
@@ -47,8 +48,12 @@ public class GlobalExceptionHandler {
     return build(HttpStatus.UNAUTHORIZED, "UNAUTHORIZED", "Invalid email or password");
   }
 
+  @ExceptionHandler(MaxUploadSizeExceededException.class)
+  ResponseEntity<ApiError> handleMaxUploadSize(MaxUploadSizeExceededException ex) {
+    return build(HttpStatus.PAYLOAD_TOO_LARGE, "UPLOAD_TOO_LARGE", "Uploaded file is too large");
+  }
+
   @ExceptionHandler({
-      MaxUploadSizeExceededException.class,
       MissingServletRequestParameterException.class,
       MissingServletRequestPartException.class,
       MultipartException.class
@@ -73,6 +78,11 @@ public class GlobalExceptionHandler {
     return ResponseEntity.badRequest().body(body);
   }
 
+  @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+  ResponseEntity<ApiError> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+    return build(HttpStatus.BAD_REQUEST, "INVALID_PARAMETER", "Invalid value for parameter: " + ex.getName());
+  }
+
   @ExceptionHandler(HttpMessageNotReadableException.class)
   ResponseEntity<ApiError> handleUnreadableBody(HttpMessageNotReadableException ex) {
     return build(HttpStatus.BAD_REQUEST, "INVALID_REQUEST_BODY", "Request body is malformed or has invalid data types");
@@ -82,13 +92,13 @@ public class GlobalExceptionHandler {
   ResponseEntity<ApiError> handleDataIntegrity(DataIntegrityViolationException ex) {
     String message = ex.getMostSpecificCause().getMessage();
     if (message != null) {
-      if (message.contains("ux_bookings_pet_scheduled_active")) {
+      if (message.contains("ux_bookings_pet_scheduled_active") || message.contains("ex_bookings_pet_time")) {
         return build(HttpStatus.CONFLICT, "DUPLICATE_PET_SLOT", "Pet already has a booking at this scheduled time");
       }
-      if (message.contains("ux_bookings_service_scheduled_active")) {
+      if (message.contains("ux_bookings_service_scheduled_active") || message.contains("ex_bookings_service_time")) {
         return build(HttpStatus.CONFLICT, "DUPLICATE_SERVICE_SLOT", "Service already has a booking at this scheduled time");
       }
-      if (message.contains("ux_bookings_staff_scheduled_active")) {
+      if (message.contains("ux_bookings_staff_scheduled_active") || message.contains("ex_bookings_staff_time")) {
         return build(HttpStatus.CONFLICT, "DUPLICATE_STAFF_SLOT", "Staff already has a booking at this scheduled time");
       }
     }

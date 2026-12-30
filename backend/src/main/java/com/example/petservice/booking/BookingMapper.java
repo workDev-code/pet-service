@@ -19,6 +19,8 @@ public class BookingMapper {
         toService(booking.getService()),
         toUser(booking.getAssignedStaff()),
         booking.getScheduledAt(),
+        booking.getScheduledEndAt(),
+        booking.getDurationMinutes(),
         booking.getAddress(),
         booking.getNotes(),
         booking.getStatus(),

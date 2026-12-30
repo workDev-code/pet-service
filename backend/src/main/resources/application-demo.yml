@@ -1,0 +1,10 @@
+spring:
+  config:
+    activate:
+      on-profile: demo
+  flyway:
+    locations: classpath:db/migration,classpath:db/dev
+
+app:
+  auth:
+    require-email-verification: false

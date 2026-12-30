@@ -14,6 +14,7 @@ import com.example.petservice.booking.BookingDtos.SimplePet;
 import com.example.petservice.booking.BookingDtos.SimpleService;
 import com.example.petservice.booking.BookingDtos.SimpleUser;
 import com.example.petservice.common.BadRequestException;
+import com.example.petservice.notification.NotificationService;
 import com.example.petservice.pet.Pet;
 import com.example.petservice.pet.PetRepository;
 import com.example.petservice.servicecatalog.ServiceCatalog;
@@ -47,9 +48,15 @@ class BookingServiceCreateTest {
   @Mock
   private BookingMapper mapper;
 
+  @Mock
+  private BookingHistoryService history;
+
+  @Mock
+  private NotificationService notifications;
+
   @Test
   void createRejectsDuplicatePetSlot() {
-    BookingService service = new BookingService(bookings, users, pets, services, mapper);
+    BookingService service = new BookingService(bookings, users, pets, services, mapper, history, notifications);
     CurrentUser currentUser = new CurrentUser(1L, "customer@example.com", Role.CUSTOMER);
     CreateBookingRequest request = new CreateBookingRequest(
         11L,
@@ -80,7 +87,7 @@ class BookingServiceCreateTest {
 
   @Test
   void createRejectsWhenServiceDurationExceedsWorkingHours() {
-    BookingService service = new BookingService(bookings, users, pets, services, mapper);
+    BookingService service = new BookingService(bookings, users, pets, services, mapper, history, notifications);
     CurrentUser currentUser = new CurrentUser(1L, "customer@example.com", Role.CUSTOMER);
     CreateBookingRequest request = new CreateBookingRequest(
         11L,
@@ -105,7 +112,7 @@ class BookingServiceCreateTest {
 
   @Test
   void createTranslatesDuplicateServiceSlotFromConstraintViolation() {
-    BookingService service = new BookingService(bookings, users, pets, services, mapper);
+    BookingService service = new BookingService(bookings, users, pets, services, mapper, history, notifications);
     CurrentUser currentUser = new CurrentUser(1L, "customer@example.com", Role.CUSTOMER);
     OffsetDateTime scheduledAt = OffsetDateTime.now().plusDays(1).withHour(15).withMinute(30).withSecond(0).withNano(0);
     CreateBookingRequest request = new CreateBookingRequest(
@@ -142,7 +149,7 @@ class BookingServiceCreateTest {
 
   @Test
   void createSetsPendingStatusAndPriceFromService() {
-    BookingService service = new BookingService(bookings, users, pets, services, mapper);
+    BookingService service = new BookingService(bookings, users, pets, services, mapper, history, notifications);
     CurrentUser currentUser = new CurrentUser(1L, "customer@example.com", Role.CUSTOMER);
     OffsetDateTime scheduledAt = OffsetDateTime.now().plusDays(1).withHour(11).withMinute(0).withSecond(0).withNano(0);
     CreateBookingRequest request = new CreateBookingRequest(
@@ -173,6 +180,8 @@ class BookingServiceCreateTest {
             new SimpleService(21L, "Full Grooming", new BigDecimal("75.00"), 120),
             null,
             scheduledAt,
+            scheduledAt.plusMinutes(120),
+            120,
             "123 Paw Street",
             "Handle gently",
             BookingStatus.PENDING,
@@ -194,11 +203,15 @@ class BookingServiceCreateTest {
     assertEquals(new BigDecimal("75.00"), saved.getPrice());
     assertEquals("123 Paw Street", saved.getAddress());
     assertEquals("Handle gently", saved.getNotes());
+    assertEquals(120, saved.getDurationMinutes());
+    assertEquals(scheduledAt.plusMinutes(120), saved.getScheduledEndAt());
+    assertEquals(saved.getScheduledEndAt(), response.scheduledEndAt());
+    assertEquals(120, response.durationMinutes());
   }
 
   @Test
   void createAllowsServiceThatEndsExactlyAtWorkingHoursBoundary() {
-    BookingService service = new BookingService(bookings, users, pets, services, mapper);
+    BookingService service = new BookingService(bookings, users, pets, services, mapper, history, notifications);
     CurrentUser currentUser = new CurrentUser(1L, "customer@example.com", Role.CUSTOMER);
     OffsetDateTime scheduledAt = OffsetDateTime.now().plusDays(1).withHour(15).withMinute(30).withSecond(0).withNano(0);
     CreateBookingRequest request = new CreateBookingRequest(
@@ -230,6 +243,8 @@ class BookingServiceCreateTest {
             new SimpleService(21L, "Full Grooming", new BigDecimal("75.00"), 90),
             null,
             scheduledAt,
+            scheduledAt.plusMinutes(90),
+            90,
             "123 Paw Street",
             "Boundary fit",
             BookingStatus.PENDING,

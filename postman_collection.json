@@ -19,7 +19,8 @@
                   "const json = pm.response.json();",
                   "pm.collectionVariables.set('token', json.token);",
                   "pm.collectionVariables.set('userId', json.user.id);",
-                  "pm.collectionVariables.set('role', json.user.role);"
+                  "pm.collectionVariables.set('role', json.user.role);",
+                  "pm.collectionVariables.set('refreshToken', json.refreshToken);"
                 ],
                 "type": "text/javascript"
               }
@@ -59,7 +60,8 @@
                   "const json = pm.response.json();",
                   "pm.collectionVariables.set('token', json.token);",
                   "pm.collectionVariables.set('userId', json.user.id);",
-                  "pm.collectionVariables.set('role', json.user.role);"
+                  "pm.collectionVariables.set('role', json.user.role);",
+                  "pm.collectionVariables.set('refreshToken', json.refreshToken);"
                 ],
                 "type": "text/javascript"
               }
@@ -99,7 +101,8 @@
                   "const json = pm.response.json();",
                   "pm.collectionVariables.set('token', json.token);",
                   "pm.collectionVariables.set('userId', json.user.id);",
-                  "pm.collectionVariables.set('role', json.user.role);"
+                  "pm.collectionVariables.set('role', json.user.role);",
+                  "pm.collectionVariables.set('refreshToken', json.refreshToken);"
                 ],
                 "type": "text/javascript"
               }
@@ -137,9 +140,12 @@
               "script": {
                 "exec": [
                   "const json = pm.response.json();",
-                  "pm.collectionVariables.set('token', json.token);",
-                  "pm.collectionVariables.set('userId', json.user.id);",
-                  "pm.collectionVariables.set('role', json.user.role);"
+                  "if (json.token) {",
+                  "  pm.collectionVariables.set('token', json.token);",
+                  "  pm.collectionVariables.set('refreshToken', json.refreshToken);",
+                  "  pm.collectionVariables.set('userId', json.user.id);",
+                  "  pm.collectionVariables.set('role', json.user.role);",
+                  "}"
                 ],
                 "type": "text/javascript"
               }
@@ -155,7 +161,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"fullName\": \"New Customer\",\n  \"email\": \"new.customer@example.com\",\n  \"password\": \"Password123!\",\n  \"role\": \"CUSTOMER\"\n}"
+              "raw": "{\n  \"fullName\": \"New Customer\",\n  \"email\": \"new.customer@example.com\",\n  \"password\": \"Password123!\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/auth/register",
@@ -185,6 +191,184 @@
               ]
             }
           }
+        },
+        {
+          "name": "Refresh Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "refresh"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Logout All Sessions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/logout-all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "logout-all"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/forgot-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "forgot-password"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@example.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/reset-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "reset-password"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"password\": \"NewPassword456!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Verify Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/verify-email",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "verify-email"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{verificationToken}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Resend Verification Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/resend-verification",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "resend-verification"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@example.com\"\n}"
+            }
+          }
         }
       ]
     },
@@ -198,13 +382,16 @@
             {
               "listen": "test",
               "script": {
+                "type": "text/javascript",
                 "exec": [
-                  "pm.test('returns my pets', function () {",
+                  "pm.test('returns a paginated page of my pets', function () {",
                   "  pm.response.to.have.status(200);",
-                  "  pm.expect(pm.response.json()).to.be.an('array');",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.content).to.be.an('array');",
+                  "  pm.expect(json.page).to.be.a('number');",
+                  "  pm.expect(json.totalElements).to.be.a('number');",
                   "});"
-                ],
-                "type": "text/javascript"
+                ]
               }
             }
           ],
@@ -212,12 +399,22 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/pets",
+              "raw": "{{baseUrl}}/pets?page=0&size=100",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "pets"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "100"
+                }
               ]
             }
           }
@@ -413,15 +610,48 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/bookings",
+              "raw": "{{baseUrl}}/bookings?page=0&size=10&sort=newest",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "bookings"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sort",
+                  "value": "newest"
+                }
               ]
             }
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns a paginated booking page', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.content).to.be.an('array');",
+                  "  pm.expect(json.page).to.be.a('number');",
+                  "  pm.expect(json.size).to.be.a('number');",
+                  "  pm.expect(json.totalElements).to.be.a('number');",
+                  "  pm.expect(json.totalPages).to.be.a('number');",
+                  "});"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Get Booking By ID",
@@ -456,10 +686,11 @@
                       "pm.test('returns at least two customer pets', function () {",
                       "  pm.response.to.have.status(200);",
                       "  const json = pm.response.json();",
-                      "  pm.expect(json).to.be.an('array');",
-                      "  pm.expect(json.length).to.be.at.least(2);",
-                      "  pm.collectionVariables.set('petId', json[0].id);",
-                      "  pm.collectionVariables.set('petIdSecond', json[1].id);",
+                      "  pm.expect(json.content).to.be.an('array');",
+                      "  const pets = json.content;",
+                      "  pm.expect(pets.length).to.be.at.least(2);",
+                      "  pm.collectionVariables.set('petId', pets[0].id);",
+                      "  pm.collectionVariables.set('petIdSecond', pets[1].id);",
                       "});"
                     ]
                   }
@@ -469,12 +700,22 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{baseUrl}}/pets",
+                  "raw": "{{baseUrl}}/pets?page=0&size=100",
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "path": [
                     "pets"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "100"
+                    }
                   ]
                 }
               }
@@ -1084,15 +1325,15 @@
             {
               "listen": "test",
               "script": {
+                "type": "text/javascript",
                 "exec": [
-                  "pm.test('returns customer accounts', function () {",
+                  "pm.test('returns a paginated page of customer accounts', function () {",
                   "  pm.response.to.have.status(200);",
                   "  const json = pm.response.json();",
-                  "  pm.expect(json).to.be.an('array');",
-                  "  json.forEach((user) => pm.expect(user.role).to.eql('CUSTOMER'));",
+                  "  pm.expect(json.content).to.be.an('array');",
+                  "  json.content.forEach((user) => pm.expect(user.role).to.eql('CUSTOMER'));",
                   "});"
-                ],
-                "type": "text/javascript"
+                ]
               }
             }
           ],
@@ -1100,7 +1341,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/admin/users?role=CUSTOMER",
+              "raw": "{{baseUrl}}/admin/users?role=CUSTOMER&page=0&size=10",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -1112,6 +1353,14 @@
                 {
                   "key": "role",
                   "value": "CUSTOMER"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
                 }
               ]
             }
@@ -1241,15 +1490,15 @@
             {
               "listen": "test",
               "script": {
+                "type": "text/javascript",
                 "exec": [
-                  "pm.test('returns staff accounts', function () {",
+                  "pm.test('returns a paginated page of staff accounts', function () {",
                   "  pm.response.to.have.status(200);",
                   "  const json = pm.response.json();",
-                  "  pm.expect(json).to.be.an('array');",
-                  "  json.forEach((user) => pm.expect(user.role).to.eql('STAFF'));",
+                  "  pm.expect(json.content).to.be.an('array');",
+                  "  json.content.forEach((user) => pm.expect(user.role).to.eql('STAFF'));",
                   "});"
-                ],
-                "type": "text/javascript"
+                ]
               }
             }
           ],
@@ -1257,7 +1506,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/admin/users?role=STAFF",
+              "raw": "{{baseUrl}}/admin/users?role=STAFF&page=0&size=10",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -1269,6 +1518,14 @@
                 {
                   "key": "role",
                   "value": "STAFF"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
                 }
               ]
             }
@@ -1398,22 +1655,21 @@
             {
               "listen": "test",
               "script": {
+                "type": "text/javascript",
                 "exec": [
-                  "pm.test('returns deleted customer and staff accounts', function () {",
+                  "pm.test('returns a paginated page of deleted accounts', function () {",
                   "  pm.response.to.have.status(200);",
                   "  const json = pm.response.json();",
-                  "  pm.expect(json).to.be.an('array');",
-                  "  json.forEach((user) => {",
+                  "  pm.expect(json.content).to.be.an('array');",
+                  "  json.content.forEach((user) => {",
                   "    pm.expect(['CUSTOMER', 'STAFF']).to.include(user.role);",
                   "    pm.expect(user.deletedAt).to.be.a('string');",
                   "  });",
-                  "});",
-                  "const json = pm.response.json();",
-                  "if (json.length > 0) {",
-                  "  pm.collectionVariables.set('deletedUserId', json[0].id);",
-                  "}"
-                ],
-                "type": "text/javascript"
+                  "  if (json.content.length > 0) {",
+                  "    pm.collectionVariables.set('deletedUserId', json.content[0].id);",
+                  "  }",
+                  "});"
+                ]
               }
             }
           ],
@@ -1421,7 +1677,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/admin/users/deleted",
+              "raw": "{{baseUrl}}/admin/users/deleted?page=0&size=10",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -1429,6 +1685,16 @@
                 "admin",
                 "users",
                 "deleted"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
               ]
             }
           }
@@ -1784,6 +2050,18 @@
     {
       "key": "petIdSecond",
       "value": "2"
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    },
+    {
+      "key": "resetToken",
+      "value": ""
+    },
+    {
+      "key": "verificationToken",
+      "value": ""
     }
   ]
 }

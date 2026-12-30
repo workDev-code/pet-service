@@ -46,6 +46,23 @@ class BookingTestDataFactory {
     return users.saveAndFlush(customer);
   }
 
+  User createStaff(String label) {
+    return createUserWithRole("Staff " + label, "staff-" + label + "@example.com", Role.STAFF);
+  }
+
+  User createAdmin(String label) {
+    return createUserWithRole("Admin " + label, "admin-" + label + "@example.com", Role.ADMIN);
+  }
+
+  private User createUserWithRole(String fullName, String email, Role role) {
+    User user = new User();
+    user.setFullName(fullName);
+    user.setEmail(email);
+    user.setPasswordHash("{noop}Password123!");
+    user.setRole(role);
+    return users.saveAndFlush(user);
+  }
+
   Pet createPet(User owner, String name) {
     Pet pet = new Pet();
     pet.setOwner(owner);

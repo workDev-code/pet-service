@@ -39,6 +39,6 @@ public class AuthUserDetails implements UserDetails {
 
   @Override
   public boolean isEnabled() {
-    return user.getDeletedAt() == null;
+    return user.getDeletedAt() == null && user.isEmailVerified();
   }
 }

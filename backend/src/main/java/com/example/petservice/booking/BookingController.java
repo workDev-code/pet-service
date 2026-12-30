@@ -3,10 +3,12 @@ package com.example.petservice.booking;
 import com.example.petservice.auth.AuthUserDetails;
 import com.example.petservice.booking.BookingDtos.AssignBookingRequest;
 import com.example.petservice.booking.BookingDtos.BookingResponse;
+import com.example.petservice.booking.BookingDtos.BookingStatsResponse;
 import com.example.petservice.booking.BookingDtos.CreateBookingRequest;
 import com.example.petservice.booking.BookingDtos.UpdateBookingStatusRequest;
+import com.example.petservice.common.PageRequests;
+import com.example.petservice.common.PageResponse;
 import jakarta.validation.Valid;
-import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,9 +26,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/bookings")
 public class BookingController {
   private final BookingService bookingService;
+  private final BookingQueryService bookingQueryService;
 
-  public BookingController(BookingService bookingService) {
+  public BookingController(BookingService bookingService, BookingQueryService bookingQueryService) {
     this.bookingService = bookingService;
+    this.bookingQueryService = bookingQueryService;
   }
 
   @PostMapping
@@ -34,8 +39,19 @@ public class BookingController {
   }
 
   @GetMapping
-  List<BookingResponse> list(@AuthenticationPrincipal AuthUserDetails user) {
-    return bookingService.list(user.currentUser());
+  PageResponse<BookingResponse> list(
+      @AuthenticationPrincipal AuthUserDetails user,
+      @RequestParam(required = false) BookingStatus status,
+      @RequestParam(defaultValue = "newest") String sort,
+      @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "10") int size
+  ) {
+    return bookingQueryService.list(user.currentUser(), status, BookingSort.from(sort), page, size);
+  }
+
+  @GetMapping("/stats")
+  BookingStatsResponse stats(@AuthenticationPrincipal AuthUserDetails user) {
+    return bookingQueryService.stats(user.currentUser());
   }
 
   @GetMapping("/{id}")

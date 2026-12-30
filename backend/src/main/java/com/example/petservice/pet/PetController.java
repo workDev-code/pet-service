@@ -1,6 +1,7 @@
 package com.example.petservice.pet;
 
 import com.example.petservice.auth.AuthUserDetails;
+import com.example.petservice.common.PageResponse;
 import com.example.petservice.pet.PetDtos.CreatePetRequest;
 import com.example.petservice.pet.PetDtos.PetResponse;
 import com.example.petservice.pet.PetDtos.UpdatePetRequest;
@@ -35,8 +36,17 @@ public class PetController {
   }
 
   @GetMapping
-  List<PetResponse> listMine(@AuthenticationPrincipal AuthUserDetails user) {
-    return petService.listMine(user.currentUser());
+  PageResponse<PetResponse> listMine(
+      @AuthenticationPrincipal AuthUserDetails user,
+      @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "10") int size
+  ) {
+    return petService.listMine(user.currentUser(), page, size);
+  }
+
+  @GetMapping("/options")
+  List<PetResponse> listMineForOptions(@AuthenticationPrincipal AuthUserDetails user) {
+    return petService.listMineForOptions(user.currentUser());
   }
 
   @PutMapping("/{id}")

@@ -1,5 +1,5 @@
 import { apiClient } from '../../shared/api/apiClient';
-import { PetResponse } from '../../shared/types/domain';
+import { PageResponse, PetResponse } from '../../shared/types/domain';
 
 export interface CreatePetPayload {
   name: string;
@@ -11,8 +11,19 @@ export interface CreatePetPayload {
 
 export type UpdatePetPayload = CreatePetPayload;
 
-export async function listPets() {
-  const { data } = await apiClient.get<PetResponse[]>('/pets');
+export interface ListPetsParams {
+  page?: number;
+  size?: number;
+}
+
+export async function listPets(params: ListPetsParams = {}) {
+  const { data } = await apiClient.get<PageResponse<PetResponse>>('/pets', { params });
+  return data;
+}
+
+/** Full pet list for select inputs (not paginated). */
+export async function listPetOptions() {
+  const { data } = await apiClient.get<PetResponse[]>('/pets/options');
   return data;
 }
 

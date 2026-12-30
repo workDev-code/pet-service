@@ -1,35 +1,62 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation, useQuery } from '@tanstack/react-query';
-import { AxiosError } from 'axios';
-import { Edit2, Trash2, X } from 'lucide-react';
-import { useState } from 'react';
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
+import { Edit2, ImagePlus, PawPrint, Trash2, X } from 'lucide-react';
+import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { queryClient } from '../../app/queryClient';
-import { Button } from '../../shared/components/Button';
+import { queryClient } from '@/app/queryClient';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { translateError, useI18n } from '@/i18n';
+import { toast } from 'sonner';
 import { DataTable } from '../../shared/components/DataTable';
 import { Input } from '../../shared/components/Input';
+import { PageHeader } from '../../shared/components/PageHeader';
+import { Pagination } from '../../shared/components/Pagination';
+import { useClampPage, usePagination } from '../../shared/hooks/usePagination';
 import { PetResponse } from '../../shared/types/domain';
 import { createPet, deletePet, getPetPhotoUrl, listPets, updatePet, uploadPetPhoto } from './petsApi';
 
-const schema = z.object({
-  name: z.string().min(1, 'Pet name is required').max(80, 'Pet name is too long'),
-  species: z.string().min(1, 'Species is required').max(60, 'Species is too long'),
-  breed: z.string().max(80, 'Breed is too long').optional(),
-  weightKg: z.coerce.number({ invalid_type_error: 'Weight is required' }).min(0.1, 'Weight must be at least 0.1 kg'),
-  notes: z.string().max(1000, 'Notes are too long').optional(),
-});
+const PETS_PAGE_SIZE = 10;
 
-type FormValues = z.infer<typeof schema>;
+type FormValues = {
+  name: string;
+  species: string;
+  breed?: string;
+  weightKg: number;
+  notes?: string;
+};
 
 const MAX_PHOTO_SIZE_BYTES = 20 * 1024 * 1024;
 const SUPPORTED_PHOTO_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 export function PetsPage() {
+  const { t } = useI18n();
+  const schema = z.object({
+    name: z.string().min(1, t('validation.petNameRequired')).max(80, t('validation.petNameTooLong')),
+    species: z.string().min(1, t('validation.speciesRequired')).max(60, t('validation.speciesTooLong')),
+    breed: z.string().max(80, t('validation.breedTooLong')).optional(),
+    weightKg: z.preprocess(
+      (value) => (value === '' || value === undefined || value === null ? undefined : Number(value)),
+      z.number({ required_error: t('validation.weightRequired'), invalid_type_error: t('validation.weightRequired') })
+        .min(0.1, t('validation.weightMin')),
+    ),
+    notes: z.string().max(1000, t('validation.notesTooLong')).optional(),
+  });
   const [editingPet, setEditingPet] = useState<PetResponse | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState<File | null>(null);
+  const [photoPreviewUrl, setPhotoPreviewUrl] = useState<string | null>(null);
   const [photoError, setPhotoError] = useState<string | null>(null);
-  const { data: pets = [], isLoading } = useQuery({ queryKey: ['pets'], queryFn: listPets });
+  const photoInputRef = useRef<HTMLInputElement | null>(null);
+  const { page, setPage } = usePagination();
+  const { data: pageData, isLoading, error: loadError } = useQuery({
+    queryKey: ['pets', { page, size: PETS_PAGE_SIZE }],
+    queryFn: () => listPets({ page, size: PETS_PAGE_SIZE }),
+    placeholderData: keepPreviousData,
+  });
+  useClampPage(page, pageData?.totalPages, setPage);
+  const pets = pageData?.content ?? [];
+  const totalPets = pageData?.totalElements ?? 0;
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -42,10 +69,6 @@ export function PetsPage() {
   });
   const createMutation = useMutation({
     mutationFn: createPet,
-    onSuccess: () => {
-      clearForm();
-      queryClient.invalidateQueries({ queryKey: ['pets'] });
-    },
   });
   const updateMutation = useMutation({
     mutationFn: ({ id, values }: { id: number; values: FormValues }) => updatePet(id, values),
@@ -64,13 +87,21 @@ export function PetsPage() {
   function clearForm() {
     setEditingPet(null);
     setSelectedPhoto(null);
+    setPhotoPreviewUrl(null);
     setPhotoError(null);
     form.reset({ name: '', species: '', breed: '', weightKg: undefined, notes: '' });
+  }
+
+  function resetPhotoInput() {
+    if (photoInputRef.current) {
+      photoInputRef.current.value = '';
+    }
   }
 
   function startEdit(pet: PetResponse) {
     setEditingPet(pet);
     setSelectedPhoto(null);
+    setPhotoPreviewUrl(null);
     setPhotoError(null);
     form.reset({
       name: pet.name,
@@ -82,7 +113,7 @@ export function PetsPage() {
   }
 
   function handleDelete(pet: PetResponse) {
-    if (window.confirm(`Delete ${pet.name}?`)) {
+    if (window.confirm(t('pets.deleteConfirm', { name: pet.name }))) {
       deleteMutation.mutate(pet.id);
     }
   }
@@ -97,127 +128,175 @@ export function PetsPage() {
     }
 
     if (!SUPPORTED_PHOTO_TYPES.has(file.type)) {
-      setPhotoError('Only JPG, PNG, and WebP pet photos are supported.');
+      setPhotoError(t('pets.photoTypeError'));
       event.target.value = '';
       return;
     }
 
     if (file.size > MAX_PHOTO_SIZE_BYTES) {
-      setPhotoError('Pet photo must be 20MB or smaller.');
+      setPhotoError(t('pets.photoSizeError'));
       event.target.value = '';
       return;
     }
 
     setSelectedPhoto(file);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setPhotoPreviewUrl(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
   }
 
   async function handleSubmit(values: FormValues) {
     if (photoError) {
+      // The file never reached the upload step; drop the invalid selection.
+      resetPhotoInput();
       return;
     }
 
+    const photo = selectedPhoto;
+
     if (editingPet) {
-      const pet = await updateMutation.mutateAsync({ id: editingPet.id, values });
-      if (selectedPhoto) {
-        await photoMutation.mutateAsync({ id: pet.id, file: selectedPhoto });
+      try {
+        const pet = await updateMutation.mutateAsync({ id: editingPet.id, values });
+        if (photo) {
+          await photoMutation.mutateAsync({ id: pet.id, file: photo });
+        }
+        queryClient.invalidateQueries({ queryKey: ['pets'] });
+        clearForm();
+        resetPhotoInput();
+      } catch {
+        // Errors are surfaced via mutation.error.
       }
-      clearForm();
-      queryClient.invalidateQueries({ queryKey: ['pets'] });
       return;
     }
-    createMutation.mutate(values);
+
+    let createdPet: PetResponse;
+    try {
+      createdPet = await createMutation.mutateAsync(values);
+    } catch {
+      // Creation failed; keep the form so the user can fix and retry.
+      return;
+    }
+
+    if (photo) {
+      try {
+        await photoMutation.mutateAsync({ id: createdPet.id, file: photo });
+      } catch (error) {
+        // Pet was created; keep it in edit mode so the user can retry the photo.
+        toast.error(translateError(error, t, 'pets.photoUploadError'));
+        queryClient.invalidateQueries({ queryKey: ['pets'] });
+        startEdit({ ...createdPet, photoUrl: null });
+        return;
+      }
+    }
+
+    queryClient.invalidateQueries({ queryKey: ['pets'] });
+    clearForm();
+    resetPhotoInput();
   }
 
   return (
-    <section className="grid gap-5">
-      <div>
-        <h2 className="text-xl font-semibold text-slate-900">My Pets</h2>
-        <p className="text-sm text-slate-500">Manage pets you can use when creating bookings.</p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader title={t('pets.title')} description={t('pets.description')} />
 
-      <form
-        className="grid gap-4 rounded-md border border-slate-200 bg-white p-5 md:grid-cols-2"
-        onSubmit={form.handleSubmit(handleSubmit)}
-      >
-        <div className="md:col-span-2">
-          <h3 className="text-base font-semibold text-slate-900">{editingPet ? 'Edit pet' : 'Add pet'}</h3>
-        </div>
-        <Input label="Pet name" error={form.formState.errors.name} {...form.register('name')} />
-        <Input label="Species" error={form.formState.errors.species} {...form.register('species')} />
-        <Input label="Breed" error={form.formState.errors.breed} {...form.register('breed')} />
-        <Input
-          label="Weight (kg)"
-          type="number"
-          step="0.01"
-          min="0.1"
-          error={form.formState.errors.weightKg}
-          {...form.register('weightKg')}
-        />
-        <Input className="md:col-span-2" label="Notes" error={form.formState.errors.notes} {...form.register('notes')} />
-        {editingPet ? (
-          <div className="grid gap-3 md:col-span-2">
-            <div className="flex items-center gap-3">
-              {editingPet.photoUrl ? (
-                <img
-                  className="h-16 w-16 rounded-md border border-slate-200 object-cover"
-                  src={getPetPhotoUrl(editingPet.photoUrl)}
-                  alt={editingPet.name}
-                />
-              ) : (
-                <div className="flex h-16 w-16 items-center justify-center rounded-md border border-dashed border-slate-300 text-xs text-slate-500">
-                  No photo
+      <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
+        <Card className="h-fit gap-0 py-0">
+          <CardHeader className="border-b px-5 py-4">
+            <CardTitle>{editingPet ? t('pets.editPet') : t('pets.addPet')}</CardTitle>
+            <CardDescription>
+              {editingPet ? t('pets.editDesc') : t('pets.addDesc')}
+            </CardDescription>
+          </CardHeader>
+          <form onSubmit={form.handleSubmit(handleSubmit)}>
+            <CardContent className="grid gap-4 px-5 py-4">
+              <Input label={t('pets.petName')} placeholder="Mochi" error={form.formState.errors.name} {...form.register('name')} />
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <Input label={t('pets.species')} placeholder={t('pets.speciesPlaceholder')} error={form.formState.errors.species} {...form.register('species')} />
+                <Input label={t('pets.breed')} placeholder={t('pets.breedPlaceholder')} error={form.formState.errors.breed} {...form.register('breed')} />
+              </div>
+              <Input
+                label={t('pets.weightKg')}
+                type="number"
+                step="0.01"
+                min="0.1"
+                placeholder="3.4"
+                error={form.formState.errors.weightKg}
+                {...form.register('weightKg')}
+              />
+              <Input label={t('pets.notes')} placeholder={t('pets.notesPlaceholder')} error={form.formState.errors.notes} {...form.register('notes')} />
+              <div className="grid gap-2 rounded-lg border bg-muted/30 p-3">
+                <div className="flex items-center gap-3">
+                  <PetPhoto
+                    className="h-14 w-14"
+                    src={photoPreviewUrl ?? (editingPet ? getPetPhotoUrl(editingPet.photoUrl) : undefined)}
+                    alt={editingPet?.name ?? t('pets.petName')}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-1.5 text-sm font-medium"><ImagePlus className="size-4" /> {editingPet ? t('pets.changePhoto') : t('pets.addPhoto')}</p>
+                    <p className="text-xs text-muted-foreground">{t('pets.photoFormats')}</p>
+                    <input
+                      ref={photoInputRef}
+                      id="pet-photo-input"
+                      className="mt-1 block w-full text-xs text-muted-foreground file:mr-3 file:h-8 file:cursor-pointer file:rounded-md file:border file:border-input file:bg-background file:px-2.5 file:text-xs file:font-medium hover:file:bg-accent"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      onChange={handlePhotoChange}
+                    />
+                  </div>
                 </div>
-              )}
-              <label className="grid gap-1.5 text-sm font-medium text-slate-700">
-                Change photo
-                <input
-                  className="text-sm text-slate-600 file:mr-3 file:h-9 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:text-sm file:font-medium file:text-slate-700 hover:file:bg-slate-200"
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  onChange={handlePhotoChange}
+                {selectedPhoto ? <p className="text-xs text-muted-foreground">{t('pets.selectedPhoto', { name: selectedPhoto.name })}</p> : null}
+                {photoError ? <p className="text-xs text-destructive">{photoError}</p> : null}
+              </div>
+              {saveError ? <p className="text-sm text-destructive">{translateError(saveError, t, 'pets.saveError')}</p> : null}
+            </CardContent>
+            <CardFooter className="flex flex-wrap gap-2 border-t px-5 py-4">
+              <Button type="submit" disabled={isSaving}>
+                {isSaving ? t('common.saving') : editingPet ? t('common.saveChanges') : t('pets.addPet')}
+              </Button>
+              {editingPet ? (
+                <Button type="button" variant="outline" onClick={() => { clearForm(); resetPhotoInput(); }}>
+                  <X /> {t('common.cancel')}
+                </Button>
+              ) : null}
+            </CardFooter>
+          </form>
+        </Card>
+
+        <Card className="gap-0 py-0">
+          <CardHeader className="border-b px-5 py-4">
+            <CardTitle>{t('pets.listTitle')}</CardTitle>
+            <CardDescription>{totalPets === 1 ? t('pets.countOne', { count: totalPets }) : t('pets.countMany', { count: totalPets })}</CardDescription>
+          </CardHeader>
+          <CardContent className="p-0">
+            {isLoading ? (
+              <p className="px-5 py-6 text-sm text-muted-foreground">{t('common.loading')}</p>
+            ) : loadError ? (
+              <p className="px-5 py-6 text-sm text-destructive">{t('pets.loadError')}</p>
+            ) : (
+              <>
+                <PetsTable
+                  pets={pets}
+                  deletingPetId={deleteMutation.isPending ? deleteMutation.variables : undefined}
+                  onDelete={handleDelete}
+                  onEdit={startEdit}
                 />
-              </label>
-            </div>
-            {selectedPhoto ? <p className="text-sm text-slate-500">Selected: {selectedPhoto.name}</p> : null}
-            {photoError ? <p className="text-sm text-rose-600">{photoError}</p> : null}
-          </div>
-        ) : null}
-        {saveError ? <p className="text-sm text-rose-600 md:col-span-2">{getErrorMessage(saveError)}</p> : null}
-        <div className="flex flex-wrap gap-2 md:col-span-2">
-          <Button className="w-fit" type="submit" disabled={isSaving}>
-            {isSaving ? 'Saving...' : editingPet ? 'Save changes' : 'Add pet'}
-          </Button>
-          {editingPet ? (
-            <Button className="w-fit" type="button" variant="secondary" onClick={clearForm}>
-              <X className="mr-2 h-4 w-4" />
-              Cancel
-            </Button>
-          ) : null}
-        </div>
-      </form>
-
-      {isLoading ? (
-        <p className="text-sm text-slate-500">Loading...</p>
-      ) : (
-        <PetsTable
-          pets={pets}
-          deletingPetId={deleteMutation.isPending ? deleteMutation.variables : undefined}
-          onDelete={handleDelete}
-          onEdit={startEdit}
-        />
-      )}
-    </section>
+                <Pagination
+                  page={page}
+                  totalPages={pageData?.totalPages ?? 0}
+                  totalElements={totalPets}
+                  size={PETS_PAGE_SIZE}
+                  onPageChange={setPage}
+                />
+              </>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
   );
-}
-
-function getErrorMessage(error: unknown) {
-  if (error instanceof AxiosError) {
-    const message = (error.response?.data as { message?: string } | undefined)?.message;
-    if (message) {
-      return message;
-    }
-  }
-  return 'Could not save pet changes.';
 }
 
 function PetsTable({
@@ -231,55 +310,83 @@ function PetsTable({
   onDelete: (pet: PetResponse) => void;
   onEdit: (pet: PetResponse) => void;
 }) {
+  const { t } = useI18n();
   return (
     <DataTable
       data={pets}
-      emptyText="No pets yet. Add your first pet above."
+      emptyText={t('pets.empty')}
       columns={[
-        { key: 'name', header: 'Name', render: (row) => row.name },
         {
-          key: 'photo',
-          header: 'Photo',
-          render: (row) => row.photoUrl ? (
-            <img className="h-12 w-12 rounded-md object-cover" src={getPetPhotoUrl(row.photoUrl)} alt={row.name} />
-          ) : (
-            <span className="text-slate-500">No photo</span>
+          key: 'name',
+          header: t('pets.tablePet'),
+          render: (row) => (
+            <div className="flex items-center gap-3">
+              <PetPhoto key={getPetPhotoUrl(row.photoUrl) ?? 'none'} className="h-11 w-11" src={getPetPhotoUrl(row.photoUrl)} alt={row.name} />
+              <div className="min-w-0">
+                <p className="truncate font-medium">{row.name}</p>
+                <p className="max-w-56 truncate text-xs text-muted-foreground">{row.notes || t('pets.noNotes')}</p>
+              </div>
+            </div>
           ),
         },
-        { key: 'species', header: 'Species', render: (row) => row.species },
-        { key: 'breed', header: 'Breed', render: (row) => row.breed || 'Not provided' },
-        { key: 'weight', header: 'Weight', render: (row) => `${row.weightKg} kg` },
-        { key: 'notes', header: 'Notes', render: (row) => row.notes || 'None' },
+        { key: 'species', header: t('pets.tableSpecies'), render: (row) => row.species },
+        { key: 'breed', header: t('pets.tableBreed'), render: (row) => row.breed || <span className="text-muted-foreground">{t('pets.notProvided')}</span> },
+        { key: 'weight', header: t('pets.tableWeight'), render: (row) => row.weightKg + ' kg' },
         {
           key: 'actions',
-          header: 'Actions',
+          header: t('common.actions'),
           render: (row) => (
-            <div className="flex gap-2">
+            <div className="flex gap-1.5">
               <Button
                 type="button"
-                variant="secondary"
-                className="h-9 px-3"
-                title={`Edit ${row.name}`}
-                aria-label={`Edit ${row.name}`}
+                variant="ghost"
+                size="icon"
+                title={t('pets.editTitle', { name: row.name })}
+                aria-label={t('pets.editTitle', { name: row.name })}
                 onClick={() => onEdit(row)}
               >
-                <Edit2 className="h-4 w-4" />
+                <Edit2 />
               </Button>
               <Button
                 type="button"
-                variant="danger"
-                className="h-9 px-3"
+                variant="ghost"
+                size="icon"
+                className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                 disabled={deletingPetId === row.id}
-                title={`Delete ${row.name}`}
-                aria-label={`Delete ${row.name}`}
+                title={t('pets.deleteTitle', { name: row.name })}
+                aria-label={t('pets.deleteTitle', { name: row.name })}
                 onClick={() => onDelete(row)}
               >
-                <Trash2 className="h-4 w-4" />
+                <Trash2 />
               </Button>
             </div>
           ),
         },
       ]}
+    />
+  );
+}
+
+function PetPhoto({ src, alt, className }: { src?: string; alt: string; className: string }) {
+  const { t } = useI18n();
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const failed = Boolean(src) && failedSrc === src;
+
+  if (!src || failed) {
+    return (
+      <div className={'flex shrink-0 items-center justify-center rounded-md border border-dashed bg-muted/40 text-muted-foreground ' + className}>
+        <PawPrint className="size-4 opacity-60" aria-hidden="true" />
+        <span className="sr-only">{t('common.noPhoto')}</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      className={'shrink-0 rounded-md border object-cover ' + className}
+      src={src}
+      alt={alt}
+      onError={() => setFailedSrc(src ?? null)}
     />
   );
 }

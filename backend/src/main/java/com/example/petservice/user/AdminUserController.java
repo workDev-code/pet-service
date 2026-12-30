@@ -1,11 +1,11 @@
 package com.example.petservice.user;
 
+import com.example.petservice.common.PageResponse;
 import com.example.petservice.user.AdminUserDtos.AdminUserResponse;
 import com.example.petservice.user.AdminUserDtos.CreateAdminUserRequest;
 import com.example.petservice.user.AdminUserDtos.DeletedAdminUserResponse;
 import com.example.petservice.user.AdminUserDtos.UpdateAdminUserRequest;
 import jakarta.validation.Valid;
-import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -31,13 +31,20 @@ public class AdminUserController {
   }
 
   @GetMapping
-  List<AdminUserResponse> list(@RequestParam(required = false) Role role) {
-    return adminUserService.list(role);
+  PageResponse<AdminUserResponse> list(
+      @RequestParam(required = false) Role role,
+      @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "10") int size
+  ) {
+    return adminUserService.list(role, page, size);
   }
 
   @GetMapping("/deleted")
-  List<DeletedAdminUserResponse> listDeleted() {
-    return adminUserService.listDeleted();
+  PageResponse<DeletedAdminUserResponse> listDeleted(
+      @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "10") int size
+  ) {
+    return adminUserService.listDeleted(page, size);
   }
 
   @PostMapping

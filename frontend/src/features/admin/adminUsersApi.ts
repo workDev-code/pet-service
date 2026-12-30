@@ -1,5 +1,5 @@
 import { apiClient } from '../../shared/api/apiClient';
-import { Role, UserResponse } from '../../shared/types/domain';
+import { PageResponse, Role, UserResponse } from '../../shared/types/domain';
 
 export interface CreateAdminUserPayload {
   fullName: string;
@@ -20,13 +20,18 @@ export interface DeletedAdminUserResponse extends UserResponse {
   deletedAt: string;
 }
 
-export async function listAdminUsers(role: Role) {
-  const { data } = await apiClient.get<UserResponse[]>('/admin/users', { params: { role } });
+export interface PageParams {
+  page?: number;
+  size?: number;
+}
+
+export async function listAdminUsers(role: Role, params: PageParams = {}) {
+  const { data } = await apiClient.get<PageResponse<UserResponse>>('/admin/users', { params: { role, ...params } });
   return data;
 }
 
-export async function listDeletedAdminUsers() {
-  const { data } = await apiClient.get<DeletedAdminUserResponse[]>('/admin/users/deleted');
+export async function listDeletedAdminUsers(params: PageParams = {}) {
+  const { data } = await apiClient.get<PageResponse<DeletedAdminUserResponse>>('/admin/users/deleted', { params });
   return data;
 }
 

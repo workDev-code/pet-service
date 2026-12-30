@@ -1,21 +1,23 @@
-import { ButtonHTMLAttributes } from 'react';
-import { clsx } from 'clsx';
+import { ComponentProps } from 'react';
+import { Button as UiButton } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
-type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'danger';
+type UiVariant = ComponentProps<typeof UiButton>['variant'];
+
+type Props = Omit<ComponentProps<typeof UiButton>, 'variant'> & {
+  variant?: 'primary' | 'secondary' | 'danger' | NonNullable<UiVariant>;
+};
+
+const VARIANT_MAP: Record<'primary' | 'secondary' | 'danger', NonNullable<UiVariant>> = {
+  primary: 'default',
+  secondary: 'outline',
+  danger: 'destructive',
 };
 
 export function Button({ className, variant = 'primary', ...props }: Props) {
-  return (
-    <button
-      className={clsx(
-        'inline-flex h-10 items-center justify-center rounded-md px-4 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60',
-        variant === 'primary' && 'bg-brand-600 text-white hover:bg-brand-700',
-        variant === 'secondary' && 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50',
-        variant === 'danger' && 'bg-rose-600 text-white hover:bg-rose-700',
-        className,
-      )}
-      {...props}
-    />
-  );
+  const mapped = variant === 'primary' || variant === 'secondary' || variant === 'danger'
+    ? VARIANT_MAP[variant]
+    : (variant as UiVariant);
+
+  return <UiButton className={cn(className)} variant={mapped} {...props} />;
 }

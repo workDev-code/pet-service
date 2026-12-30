@@ -1,9 +1,20 @@
 import { ReactNode } from 'react';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { cn } from '@/lib/utils';
+import { useI18n } from '@/i18n';
 
 export interface Column<T> {
   key: string;
   header: string;
   render: (row: T) => ReactNode;
+  className?: string;
 }
 
 interface Props<T> {
@@ -12,39 +23,42 @@ interface Props<T> {
   emptyText?: string;
 }
 
-export function DataTable<T>({ columns, data, emptyText = 'No records found.' }: Props<T>) {
+export function DataTable<T>({ columns, data, emptyText }: Props<T>) {
+  const { t } = useI18n();
+  const emptyLabel = emptyText ?? t('common.noRecords');
   return (
-    <div className="overflow-x-auto rounded-md border border-slate-200 bg-white">
-      <table className="min-w-full divide-y divide-slate-200 text-sm">
-        <thead className="bg-slate-50">
-          <tr>
-            {columns.map((column) => (
-              <th key={column.key} className="px-4 py-3 text-left font-semibold text-slate-600">
-                {column.header}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100">
-          {data.length === 0 ? (
-            <tr>
-              <td className="px-4 py-8 text-center text-slate-500" colSpan={columns.length}>
-                {emptyText}
-              </td>
-            </tr>
-          ) : (
-            data.map((row, index) => (
-              <tr key={index} className="hover:bg-slate-50">
+    <Table>
+      <TableHeader>
+        <TableRow className="hover:bg-transparent">
+          {columns.map((column) => (
+            <TableHead key={column.key} className={cn('text-xs font-semibold uppercase tracking-wide text-muted-foreground', column.className)}>
+              {column.header}
+            </TableHead>
+          ))}
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {data.length === 0 ? (
+          <TableRow>
+            <TableCell colSpan={columns.length} className="h-32 text-center text-muted-foreground">
+              {emptyLabel}
+            </TableCell>
+          </TableRow>
+        ) : (
+          data.map((row, index) => {
+            const rowId = (row as { id?: string | number }).id;
+            return (
+              <TableRow key={rowId ?? index}>
                 {columns.map((column) => (
-                  <td key={column.key} className="px-4 py-3 text-slate-700">
+                  <TableCell key={column.key} className={cn('py-3', column.className)}>
                     {column.render(row)}
-                  </td>
+                  </TableCell>
                 ))}
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
-    </div>
+              </TableRow>
+            );
+          })
+        )}
+      </TableBody>
+    </Table>
   );
 }

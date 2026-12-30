@@ -34,6 +34,9 @@ public class User extends AuditableEntity {
   @Column(nullable = false)
   private String passwordHash;
 
+  @Column(name = "email_verified", nullable = false)
+  private boolean emailVerified = true;
+
   @Enumerated(EnumType.STRING)
   @Column(nullable = false)
   private Role role;

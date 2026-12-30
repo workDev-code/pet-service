@@ -27,6 +27,8 @@ class RollbackProbe {
     booking.setPet(pet);
     booking.setService(service);
     booking.setScheduledAt(scheduledAt);
+    booking.setScheduledEndAt(scheduledAt.plusMinutes(service.getDurationMinutes()));
+    booking.setDurationMinutes(service.getDurationMinutes());
     booking.setAddress("123 Paw Street");
     booking.setNotes("Rollback probe");
     booking.setStatus(BookingStatus.PENDING);
